@@ -1,0 +1,42 @@
+# ============================================================================
+# NOVA RESULTS · Proteção de Segurança Apache / cPanel (HostGator)
+# ============================================================================
+Options -Indexes
+
+# 1. Bloquear qualquer arquivo oculto (.env, .htaccess, .git)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 2. Bloquear acesso direto a bancos SQLite, caches JSON, logs, scripts e .env
+<FilesMatch "\.(env|example|sqlite|sqlite3|db|log|sql|ini|sh|py)$|^ileva_token_cache\.json$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. Bloquear acesso HTTP às pastas internas config/ e storage/ + Fallback SPA React Router
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|storage)(/|$) - [F,L]
+
+    # Preservar header Authorization / X-Auth-Token em Apache CGI/FastCGI
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Fallback SPA (React Router DOM) preservando api.php e arquivos estáticos
+    RewriteCond %{REQUEST_URI} !^/api\.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [L]
+</IfModule>

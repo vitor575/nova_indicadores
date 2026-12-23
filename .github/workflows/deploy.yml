@@ -1,0 +1,54 @@
+name: Deploy NOVA RESULTS para HostGator
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Build React + Deploy FTPS HostGator
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências do front-end
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build de produção (Vite + TypeScript + Material UI)
+        working-directory: frontend
+        run: npm run build
+
+      - name: Montar pacote limpo de deploy (preservando config/.env e storage/)
+        run: |
+          mkdir -p _deploy
+          cp -r frontend/dist/* _deploy/
+          cp api.php _deploy/
+          cp .htaccess _deploy/
+
+      - name: Publicar na HostGator via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./_deploy/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            config/**
+            storage/**
