@@ -1,0 +1,1815 @@
+﻿<div class="contract-native" id="contractNative"><style>.contract-native{
+  --navy:#060e1f;--dark:#0a1628;--card:#0e1d35;--card2:#111e36;
+  --blue:#1e4bd4;--accent:#3b7ef8;--glow:#4f8fff;
+  --teal:#0ea5e9;--cyan:#22d3ee;
+  --white:#f0f6ff;--gray:#6b8099;--muted:#3d5068;
+  --green:#10b981;--yellow:#f59e0b;--red:#ef4444;--orange:#f97316;
+  --border:rgba(59,126,248,0.12);--border2:rgba(255,255,255,0.06);
+  --sidebar:240px;
+}
+.contract-native *{margin:0;padding:0;box-sizing:border-box}
+.contract-native html{scroll-behavior:smooth}
+.contract-native body{font-family:"DM Sans",sans-serif;background:var(--navy);color:var(--white);min-height:100vh;overflow-x:hidden;font-size:14px}
+.contract-native ::-webkit-scrollbar{width:5px;height:5px}
+.contract-native ::-webkit-scrollbar-track{background:transparent}
+.contract-native ::-webkit-scrollbar-thumb{background:rgba(59,126,248,0.3);border-radius:99px}
+.contract-native #sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);
+  background:linear-gradient(180deg,#060d1e 0%,#040b19 100%);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:200;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.contract-native .logo-wrap{padding:22px 20px 18px;border-bottom:1px solid var(--border2)}
+.contract-native .logo-wrap img{width:160px;display:block;mix-blend-mode:screen;filter:brightness(1.1)}
+.contract-native .nav-scroll{flex:1;overflow-y:auto;padding:14px 10px}
+.contract-native .nav-group-title{
+  font-size:9.5px;font-weight:700;letter-spacing:1.8px;
+  color:var(--muted);text-transform:uppercase;
+  padding:12px 10px 6px;
+}
+.contract-native .nav-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:9px;
+  cursor:pointer;transition:all .18s;
+  font-size:13px;font-weight:500;color:var(--gray);
+  border:1px solid transparent;margin-bottom:2px;
+  position:relative;user-select:none;
+}
+.contract-native .nav-btn:hover{background:rgba(59,126,248,.1);color:var(--white);border-color:rgba(59,126,248,.2)}
+.contract-native .nav-btn.active{
+  background:linear-gradient(135deg,rgba(59,126,248,.22),rgba(30,75,212,.15));
+  color:var(--white);border-color:rgba(59,126,248,.4);
+  box-shadow:0 0 14px rgba(59,126,248,.12);
+}
+.contract-native .nav-btn.active::before{
+  content:"";position:absolute;left:-1px;top:25%;bottom:25%;
+  width:3px;background:var(--accent);border-radius:0 3px 3px 0;
+}
+.contract-native .nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.contract-native .nav-badge{
+  margin-left:auto;font-size:9px;font-weight:800;
+  padding:2px 6px;border-radius:99px;
+}
+.contract-native .nb-red{background:rgba(239,68,68,.2);color:#fca5a5}
+.contract-native .nb-blue{background:rgba(59,126,248,.2);color:#93c5fd}
+.contract-native .nb-green{background:rgba(16,185,129,.2);color:#6ee7b7}
+.contract-native .sidebar-foot{padding:14px 12px;border-top:1px solid var(--border2)}
+.contract-native .status-pill{
+  background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,126,248,.08));
+  border:1px solid rgba(16,185,129,.25);
+  border-radius:10px;padding:11px 13px;
+}
+.contract-native .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.contract-native #main{margin-left:var(--sidebar);min-height:100vh;background:var(--navy)}
+.contract-native #topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,14,31,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border2);
+  padding:0 28px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.contract-native .tb-left{display:flex;align-items:center;gap:14px}
+.contract-native .hamburger{display:none;font-size:20px;cursor:pointer;padding:6px}
+.contract-native .tb-title{font-family:"Syne",sans-serif;font-size:16px;font-weight:700}
+.contract-native .tb-sub{font-size:11px;color:var(--gray);margin-top:1px}
+.contract-native .tb-right{display:flex;gap:10px;align-items:center}
+.contract-native .btn{
+  padding:7px 16px;border-radius:8px;font-size:12px;
+  font-weight:600;cursor:pointer;border:none;transition:all .18s;
+  font-family:"DM Sans",sans-serif;
+}
+.contract-native .btn-primary{
+  background:linear-gradient(135deg,var(--blue),#1a3eb8);
+  color:white;box-shadow:0 3px 12px rgba(30,75,212,.35);
+}
+.contract-native .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(30,75,212,.45)}
+.contract-native .btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.15)}
+.contract-native .btn-ghost:hover{background:rgba(255,255,255,.07)}
+.contract-native #content{padding:26px 28px;max-width:1400px}
+.contract-native .contract-section{display:none;animation:fadeIn .3s ease}
+.contract-native .contract-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.contract-native .hero{
+  background:linear-gradient(135deg,#0d1e42 0%,#0a173a 40%,#071530 100%);
+  border:1px solid rgba(59,126,248,.3);border-radius:18px;
+  padding:30px 32px;margin-bottom:22px;position:relative;overflow:hidden;
+}
+.contract-native .hero::before{
+  content:"";position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(59,126,248,.25),transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.contract-native .hero::after{
+  content:"";position:absolute;bottom:-40px;left:25%;
+  width:300px;height:150px;
+  background:radial-gradient(ellipse,rgba(14,165,233,.1),transparent 70%);
+  pointer-events:none;
+}
+.contract-native .hero-title{font-family:"Syne",sans-serif;font-size:24px;font-weight:800;margin-bottom:7px;position:relative;z-index:1}
+.contract-native .hero-desc{font-size:13.5px;color:#93c5fd;line-height:1.65;max-width:650px;position:relative;z-index:1}
+.contract-native .hero-kpis{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;position:relative;z-index:1}
+.contract-native .kpi{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);border-radius:12px;
+  padding:13px 18px;min-width:120px;
+}
+.contract-native .kpi-val{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;color:#60a5fa}
+.contract-native .kpi-lbl{font-size:11px;color:var(--gray);margin-top:3px}
+.contract-native .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.contract-native .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.contract-native .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.contract-native .card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:20px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.contract-native .card:hover{border-color:rgba(59,126,248,.25)}
+.contract-native .card-head{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.contract-native .chip{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.contract-native .chip-blue{background:rgba(59,126,248,.18)}
+.contract-native .chip-green{background:rgba(16,185,129,.18)}
+.contract-native .chip-orange{background:rgba(249,115,22,.18)}
+.contract-native .chip-red{background:rgba(239,68,68,.18)}
+.contract-native .chip-teal{background:rgba(14,165,233,.18)}
+.contract-native .chip-yellow{background:rgba(245,158,11,.18)}
+.contract-native .chip-cyan{background:rgba(34,211,238,.18)}
+.contract-native .card-ttl{font-family:"Syne",sans-serif;font-size:14px;font-weight:700}
+.contract-native .card-sub{font-size:11px;color:var(--gray);margin-top:1px}
+.contract-native .alert{border-radius:11px;padding:13px 16px;margin-bottom:15px;display:flex;gap:12px;border:1px solid}
+.contract-native .alert-w{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.28);color:#fcd34d}
+.contract-native .alert-r{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.28);color:#fca5a5}
+.contract-native .alert-i{background:rgba(59,126,248,.07);border-color:rgba(59,126,248,.28);color:#93c5fd}
+.contract-native .alert-g{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.28);color:#6ee7b7}
+.contract-native .alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.contract-native .alert-ttl{font-size:13px;font-weight:700;margin-bottom:3px}
+.contract-native .alert-txt{font-size:12px;color:var(--gray);line-height:1.55}
+.contract-native .tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border2)}
+.contract-native table{width:100%;border-collapse:collapse}
+.contract-native thead tr{background:rgba(59,126,248,.06)}
+.contract-native th{padding:11px 14px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);text-align:left;white-space:nowrap}
+.contract-native td{padding:12px 14px;font-size:13px;border-top:1px solid var(--border2)}
+.contract-native tr:hover td{background:rgba(255,255,255,.025)}
+.contract-native .tag{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10.5px;font-weight:700}
+.contract-native .tg{background:rgba(16,185,129,.15);color:#34d399}
+.contract-native .ty{background:rgba(245,158,11,.15);color:#fbbf24}
+.contract-native .tr{background:rgba(239,68,68,.15);color:#f87171}
+.contract-native .tb{background:rgba(59,126,248,.15);color:#60a5fa}
+.contract-native .tc{background:rgba(34,211,238,.15);color:#22d3ee}
+.contract-native .pbar-wrap{margin:10px 0}
+.contract-native .pbar-row{display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px}
+.contract-native .pbar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.contract-native .pbar-fill{height:100%;border-radius:99px;transition:width 1.2s ease}
+.contract-native .tl{position:relative;padding-left:30px}
+.contract-native .tl::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:rgba(59,126,248,.2)}
+.contract-native .tl-item{position:relative;padding-bottom:22px}
+.contract-native .tl-item:last-child{padding-bottom:0}
+.contract-native .tl-dot{
+  position:absolute;left:-30px;top:2px;
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;z-index:1;
+}
+.contract-native .tl-d-blue{background:linear-gradient(135deg,var(--blue),var(--accent));box-shadow:0 0 10px rgba(59,126,248,.4)}
+.contract-native .tl-d-green{background:linear-gradient(135deg,#059669,var(--green))}
+.contract-native .tl-d-orange{background:linear-gradient(135deg,#d97706,var(--yellow))}
+.contract-native .tl-d-gray{background:rgba(255,255,255,.1)}
+.contract-native .tl-d-red{background:linear-gradient(135deg,#dc2626,var(--red))}
+.contract-native .tl-time{font-size:10px;color:var(--accent);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.contract-native .tl-ttl{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.contract-native .tl-txt{font-size:12.5px;color:#94a3b8;line-height:1.6}
+.contract-native .acc{border:1px solid var(--border2);border-radius:11px;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+.contract-native .acc.open{border-color:rgba(59,126,248,.35)}
+.contract-native .acc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;
+  font-size:13.5px;font-weight:600;user-select:none;
+  transition:background .15s;
+}
+.contract-native .acc-head:hover{background:rgba(255,255,255,.03)}
+.contract-native .acc.open .acc-head{background:rgba(59,126,248,.06)}
+.contract-native .acc-arrow{color:var(--gray);transition:transform .25s;font-size:11px}
+.contract-native .acc.open .acc-arrow{transform:rotate(180deg)}
+.contract-native .acc-body{display:none;padding:4px 18px 16px;font-size:13px;color:#94a3b8;line-height:1.7;border-top:1px solid var(--border2)}
+.contract-native .acc.open .acc-body{display:block}
+.contract-native .acc-left{display:flex;align-items:center;gap:10px}
+.contract-native .step-row{
+  display:flex;align-items:flex-start;gap:13px;
+  padding:13px 0;border-bottom:1px solid var(--border2);
+}
+.contract-native .step-row:last-child{border-bottom:none}
+.contract-native .step-n{
+  width:26px;height:26px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;margin-top:1px;
+}
+.contract-native .sn-blue{background:linear-gradient(135deg,var(--blue),var(--accent))}
+.contract-native .sn-green{background:linear-gradient(135deg,#059669,var(--green))}
+.contract-native .sn-orange{background:linear-gradient(135deg,#d97706,var(--yellow))}
+.contract-native .sn-red{background:linear-gradient(135deg,#dc2626,var(--red))}
+.contract-native .step-ttl{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.contract-native .step-desc{font-size:12.5px;color:#94a3b8;line-height:1.6}
+.contract-native .doc-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 13px;border-radius:9px;
+  background:rgba(255,255,255,.035);border:1px solid var(--border2);
+  margin-bottom:7px;transition:all .15s;cursor:pointer;
+}
+.contract-native .doc-item:hover{background:rgba(59,126,248,.08);border-color:rgba(59,126,248,.25)}
+.contract-native .doc-item.checked{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.25)}
+.contract-native .doc-cb{
+  width:20px;height:20px;border-radius:5px;border:2px solid var(--muted);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;
+}
+.contract-native .doc-item.checked .doc-cb{background:var(--green);border-color:var(--green);color:white;font-size:11px}
+.contract-native .doc-label{font-size:13px;flex:1}
+.contract-native .doc-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(239,68,68,.15);color:#f87171;flex-shrink:0}
+.contract-native .doc-badge.opt{background:rgba(245,158,11,.15);color:#fbbf24}
+.contract-native .doc-badge.ok{background:rgba(16,185,129,.15);color:#34d399}
+.contract-native .flow-wrap{padding:10px 0}
+.contract-native .flow-node{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;
+  position:relative;transition:all .2s;
+}
+.contract-native .flow-node:hover{border-color:rgba(59,126,248,.5);box-shadow:0 0 16px rgba(59,126,248,.12)}
+.contract-native .flow-node.start{background:linear-gradient(135deg,rgba(59,126,248,.2),rgba(30,75,212,.15));border-color:rgba(59,126,248,.5)}
+.contract-native .flow-node.decision{
+  background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(249,115,22,.08));
+  border-color:rgba(245,158,11,.4);
+  clip-path:polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%);
+  padding:16px 28px;text-align:center;
+}
+.contract-native .flow-node.end-ok{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(5,150,105,.15));border-color:rgba(16,185,129,.5)}
+.contract-native .flow-node.end-bad{background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(220,38,38,.1));border-color:rgba(239,68,68,.4)}
+.contract-native .flow-ttl{font-size:13px;font-weight:700;margin-bottom:3px}
+.contract-native .flow-desc{font-size:11.5px;color:var(--gray)}
+.contract-native .flow-arrow{
+  display:flex;flex-direction:column;align-items:center;
+  padding:4px 0;color:var(--accent);font-size:12px;
+  position:relative;
+}
+.contract-native .flow-arrow-line{width:2px;height:22px;background:linear-gradient(to bottom,rgba(59,126,248,.4),rgba(59,126,248,.15));margin-bottom:2px}
+.contract-native .flow-split{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;margin:6px 0}
+.contract-native .flow-branch{display:flex;flex-direction:column;align-items:center;gap:6px}
+.contract-native .flow-label{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;text-align:center}
+.contract-native .fl-yes{background:rgba(16,185,129,.15);color:#34d399}
+.contract-native .fl-no{background:rgba(239,68,68,.15);color:#f87171}
+.contract-native .flow-center-arrow{display:flex;flex-direction:column;align-items:center;padding-top:12px;color:var(--muted)}
+.contract-native .icon-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:20px 16px;text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.contract-native .icon-card:hover{border-color:rgba(59,126,248,.4);transform:translateY(-3px);box-shadow:0 8px 24px rgba(59,126,248,.12)}
+.contract-native .icon-card .big-icon{font-size:34px;margin-bottom:10px}
+.contract-native .icon-card .ic-ttl{font-family:"Syne",sans-serif;font-size:13.5px;font-weight:700;margin-bottom:5px}
+.contract-native .icon-card .ic-desc{font-size:11.5px;color:var(--gray);line-height:1.5}
+.contract-native .check-progress{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:20px;margin-bottom:20px;
+}
+.contract-native .cp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.contract-native .cp-title{font-family:"Syne",sans-serif;font-size:15px;font-weight:700}
+.contract-native .cp-pct{font-family:"Syne",sans-serif;font-size:22px;font-weight:800;color:var(--accent)}
+.contract-native .cp-bar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.contract-native .cp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--accent),var(--teal));transition:width 1.2s ease}
+.contract-native .cp-items{display:flex;flex-wrap:wrap;gap:8px}
+.contract-native .cp-chip{
+  padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:600;
+  display:flex;align-items:center;gap:5px;
+}
+.contract-native .cp-done{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.25)}
+.contract-native .cp-pend{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.contract-native .cp-todo{background:rgba(255,255,255,.04);color:var(--gray);border:1px solid var(--border2)}
+.contract-native .div{height:1px;background:var(--border2);margin:18px 0}
+.contract-native .sec-lbl{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.contract-native .sec-lbl::after{content:"";flex:1;height:1px;background:rgba(59,126,248,.15)}
+.contract-native .hbox{
+  border-radius:11px;padding:14px 18px;margin:10px 0;
+  border-left:3px solid;
+}
+.contract-native .hbox-blue{background:rgba(59,126,248,.07);border-color:var(--accent);color:#93c5fd}
+.contract-native .hbox-green{background:rgba(16,185,129,.07);border-color:var(--green);color:#6ee7b7}
+.contract-native .hbox-yellow{background:rgba(245,158,11,.07);border-color:var(--yellow);color:#fcd34d}
+.contract-native .hbox-red{background:rgba(239,68,68,.07);border-color:var(--red);color:#fca5a5}
+.contract-native .hbox-ttl{font-size:13px;font-weight:700;margin-bottom:4px}
+.contract-native .hbox-txt{font-size:12.5px;line-height:1.6}
+.contract-native .tab-bar{display:flex;gap:4px;background:rgba(255,255,255,.04);border-radius:10px;padding:4px;margin-bottom:18px;overflow-x:auto}
+.contract-native .tab-btn{
+  padding:7px 16px;border-radius:7px;font-size:12.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all .15s;color:var(--gray);
+}
+.contract-native .tab-btn.active{background:linear-gradient(135deg,var(--blue),#1a3eb8);color:white;box-shadow:0 2px 10px rgba(30,75,212,.3)}
+.contract-native .tab-btn:hover:not(.active){color:var(--white);background:rgba(255,255,255,.06)}
+.contract-native .tab-pane{display:none}
+.contract-native .tab-pane.active{display:block;animation:fadeIn .25s ease}
+.contract-native .mono{font-family:monospace;font-size:12px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px}
+.contract-native .bold{font-weight:700}
+.contract-native .muted{color:var(--gray)}
+.contract-native .modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+  z-index:900;backdrop-filter:blur(4px);
+}
+.contract-native .modal-overlay.open{display:flex;align-items:center;justify-content:center;padding:20px}
+.contract-native .modal{
+  background:var(--card);border:1px solid rgba(59,126,248,.3);
+  border-radius:18px;padding:28px;max-width:560px;width:100%;
+  max-height:80vh;overflow-y:auto;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.contract-native .modal-close{
+  position:absolute;top:14px;right:14px;
+  width:28px;height:28px;border-radius:7px;
+  background:rgba(255,255,255,.07);border:none;color:var(--white);
+  cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+.contract-native .modal-close:hover{background:rgba(255,255,255,.12)}
+.contract-native .ham{display:none;font-size:20px;cursor:pointer;padding:6px}
+.contract-native .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150}
+.contract-native .overlay.on{display:block}
+@media (max-width:960px){.contract-native{--sidebar:0px}
+.contract-native #sidebar{transform:translateX(-240px);width:240px}
+.contract-native #sidebar.open{transform:translateX(0);--sidebar:240px}
+.contract-native #main{margin-left:0}
+.contract-native .ham{display:flex;align-items:center}
+.contract-native .g2,.contract-native .g3,.contract-native .g4{grid-template-columns:1fr}
+.contract-native .hero-kpis{flex-direction:column}
+.contract-native #content{padding:16px}
+.contract-native #topbar{padding:0 16px}
+.contract-native .tb-right .btn-ghost{display:none}}
+
+/* Contraste reforçado — conteúdo claro e legível em fundos claros e escuros */
+.contract-native{color:#172b45!important}
+.contract-native .contract-section{color:#26364a!important}
+.contract-native .contract-section p,
+.contract-native .contract-section li,
+.contract-native .contract-section label,
+.contract-native .contract-section small{color:#26364a}
+.contract-native .contract-section h1,
+.contract-native .contract-section h2,
+.contract-native .contract-section h3,
+.contract-native .contract-section h4{color:#102d50}
+.contract-native .contract-section [style*="background:#0"],
+.contract-native .contract-section [style*="background: #0"],
+.contract-native .contract-section [style*="background:linear-gradient(135deg,#0"],
+.contract-native .contract-section [style*="background: linear-gradient(135deg,#0"],
+.contract-native .contract-section [class*="dark-card"],
+.contract-native .contract-section [class*="navy-card"]{color:#fff!important}
+.contract-native .contract-section [style*="background:#0"] :is(p,li,span,label,small,strong,b,div),
+.contract-native .contract-section [style*="background: #0"] :is(p,li,span,label,small,strong,b,div),
+.contract-native .contract-section [style*="background:linear-gradient(135deg,#0"] :is(p,li,span,label,small,strong,b,div),
+.contract-native .contract-section [style*="background: linear-gradient(135deg,#0"] :is(p,li,span,label,small,strong,b,div){color:#fff!important}
+.contract-native .contract-section [style*="background:#0"] a,
+.contract-native .contract-section [style*="background: #0"] a{color:#bfdbfe!important}
+.contract-native .contract-topnav{position:sticky;top:0;z-index:7;display:flex;gap:7px;overflow-x:auto;align-items:center;padding:10px 12px;margin:0 0 16px;background:linear-gradient(105deg,#082e59,#164d88);border-radius:12px}
+.contract-native .contract-top-item{flex:0 0 auto;border:1px solid #ffffff28;background:#ffffff12;color:#f2f7ff;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.contract-native .contract-top-item.active,.contract-native .contract-top-item:hover{background:#fff;color:#123b68}
+.contract-native .contract-section{display:none}
+.contract-native .contract-section.active{display:block}
+
+/* Alto contraste para leitura do Contrato de Participação */
+.contract-native .contract-section{color:#24364b!important}
+.contract-native .contract-section p,.contract-native .contract-section li,.contract-native .contract-section label,.contract-native .contract-section small,.contract-native .contract-section td,.contract-native .contract-section th{color:#24364b!important;opacity:1!important}
+.contract-native .contract-section h1,.contract-native .contract-section h2,.contract-native .contract-section h3,.contract-native .contract-section h4,.contract-native .contract-section strong,.contract-native .contract-section b{color:#102d50!important;opacity:1!important}
+.contract-native .contract-section [style*="background:#0"],.contract-native .contract-section [style*="background: #0"],.contract-native .contract-section [style*="background:linear-gradient"],.contract-native .contract-section [style*="background: linear-gradient"],.contract-native .contract-section .hero,.contract-native .contract-section .hero-card,.contract-native .contract-section .dark-card,.contract-native .contract-section .navy-card,.contract-native .contract-section .banner{color:#fff!important}
+.contract-native .contract-section [style*="background:#0"] :is(p,li,label,small,span,div,strong,b,h1,h2,h3,h4),.contract-native .contract-section [style*="background: #0"] :is(p,li,label,small,span,div,strong,b,h1,h2,h3,h4),.contract-native .contract-section [style*="background:linear-gradient"] :is(p,li,label,small,span,div,strong,b,h1,h2,h3,h4),.contract-native .contract-section [style*="background: linear-gradient"] :is(p,li,label,small,span,div,strong,b,h1,h2,h3,h4),.contract-native .contract-section .hero :is(p,li,span,small,b,strong),.contract-native .contract-section .hero-card :is(p,li,span,small,b,strong),.contract-native .contract-section .dark-card :is(p,li,span,small,b,strong),.contract-native .contract-section .navy-card :is(p,li,span,small,b,strong),.contract-native .contract-section .banner :is(p,li,span,small,b,strong){color:#fff!important;opacity:1!important}
+.contract-native .contract-section a{color:#0759a5}
+.contract-native .contract-section input,.contract-native .contract-section select,.contract-native .contract-section textarea{color:#172b45!important;background:#fff!important}
+
+/* V39: texto branco de alto contraste nos painéis escuros do contrato */
+.contract-native .contract-section .card,
+.contract-native .contract-section .hero,
+.contract-native .contract-section .hbox,
+.contract-native .contract-section .info-box,
+.contract-native .contract-section .notice,
+.contract-native .contract-section .callout,
+.contract-native .contract-section .step-row,
+.contract-native .contract-section .doc-item,
+.contract-native .contract-section .table-wrap,
+.contract-native .contract-section .content-box,
+.contract-native .contract-section .panel,
+.contract-native .contract-section .checklist,
+.contract-native .contract-section .accordion,
+.contract-native .contract-section [class*="card"],
+.contract-native .contract-section [class*="box"],
+.contract-native .contract-section [class*="panel"]{color:#fff!important}
+.contract-native .contract-section .card :is(*),
+.contract-native .contract-section .hero :is(*),
+.contract-native .contract-section .hbox :is(*),
+.contract-native .contract-section .info-box :is(*),
+.contract-native .contract-section .notice :is(*),
+.contract-native .contract-section .callout :is(*),
+.contract-native .contract-section .step-row :is(*),
+.contract-native .contract-section .doc-item :is(*),
+.contract-native .contract-section .table-wrap :is(*),
+.contract-native .contract-section .content-box :is(*),
+.contract-native .contract-section .panel :is(*),
+.contract-native .contract-section .checklist :is(*),
+.contract-native .contract-section .accordion :is(*),
+.contract-native .contract-section [class*="card"] :is(*),
+.contract-native .contract-section [class*="box"] :is(*),
+.contract-native .contract-section [class*="panel"] :is(*){color:#fff!important;opacity:1!important}
+.contract-native .contract-section .tab-btn{color:#f8fbff!important}
+.contract-native .contract-section .tab-btn.active{color:#102d50!important;background:#f8fbff!important}
+.contract-native .contract-section .doc-badge{color:#fff!important}
+.contract-native .contract-section input,
+.contract-native .contract-section select,
+.contract-native .contract-section textarea{color:#142b45!important;background:#fff!important}
+.contract-native .contract-section a{color:#93c5fd!important}
+.contract-native .contract-section .muted,
+.contract-native .contract-section .card-sub,
+.contract-native .contract-section .hero-desc,
+.contract-native .contract-section .step-desc{color:#e2e8f0!important;opacity:1!important}
+</style><div class="contract-topnav"><button class="contract-top-item active" data-contract-section="inicio" onclick="showContractSection(&quot;inicio&quot;,this)">Início</button><button class="contract-top-item" data-contract-section="onboarding" onclick="showContractSection(&quot;onboarding&quot;,this)">Meu Onboarding</button><button class="contract-top-item" data-contract-section="contrato" onclick="showContractSection(&quot;contrato&quot;,this)">Contrato</button><button class="contract-top-item" data-contract-section="mensalidade" onclick="showContractSection(&quot;mensalidade&quot;,this)">Mensalidade</button><button class="contract-top-item" data-contract-section="franquia" onclick="showContractSection(&quot;franquia&quot;,this)">Franquias</button><button class="contract-top-item" data-contract-section="cobertura" onclick="showContractSection(&quot;cobertura&quot;,this)">Coberturas</button><button class="contract-top-item" data-contract-section="exclusoes" onclick="showContractSection(&quot;exclusoes&quot;,this)">Exclusões</button><button class="contract-top-item" data-contract-section="veiculo" onclick="showContractSection(&quot;veiculo&quot;,this)">Tipos de Veículo</button><button class="contract-top-item" data-contract-section="fluxograma" onclick="showContractSection(&quot;fluxograma&quot;,this)">Fluxograma Sinistro</button><button class="contract-top-item" data-contract-section="comunicar" onclick="showContractSection(&quot;comunicar&quot;,this)">Comunicar Evento</button><button class="contract-top-item" data-contract-section="documentos" onclick="showContractSection(&quot;documentos&quot;,this)">Documentos Necessários</button><button class="contract-top-item" data-contract-section="ressarcimento" onclick="showContractSection(&quot;ressarcimento&quot;,this)">Ressarcimento</button><button class="contract-top-item" data-contract-section="assistencia" onclick="showContractSection(&quot;assistencia&quot;,this)">Assistência 24h</button><button class="contract-top-item" data-contract-section="carro_reserva" onclick="showContractSection(&quot;carro_reserva&quot;,this)">Carro Reserva</button><button class="contract-top-item" data-contract-section="vidros" onclick="showContractSection(&quot;vidros&quot;,this)">Vidros & Periféricos</button><button class="contract-top-item" data-contract-section="terceiros" onclick="showContractSection(&quot;terceiros&quot;,this)">Danos a Terceiros</button><button class="contract-top-item" data-contract-section="faq" onclick="showContractSection(&quot;faq&quot;,this)">Perguntas Frequentes</button><button class="contract-top-item" data-contract-section="glossario" onclick="showContractSection(&quot;glossario&quot;,this)">Glossário</button></div><div class="contract-content"><div class="contract-section active" id="sec-inicio">
+<div class="hero">
+<div class="hero-title">🚗 Contrato de Participação Nova Proteção</div>
+<div class="hero-desc">Bem-vindo à Trilha de Desenvolvimento do Colaborador.<br/>Aqui você encontrará uma visão clara, objetiva e estruturada do Contrato de Participação da Nova Proteção, com os principais pontos apresentados de forma prática e acessível.<br/>Em caso de dúvidas, procure a liderança do seu departamento para os devidos esclarecimentos.</div>
+<div class="hero-kpis">
+<div class="kpi"><div class="kpi-val">24h</div><div class="kpi-lbl">Início da cobertura</div></div>
+<div class="kpi"><div class="kpi-val">48h úteis</div><div class="kpi-lbl">Acionamento assistência 24h</div></div>
+<div class="kpi"><div class="kpi-val">5 dias</div><div class="kpi-lbl">Tolerância inadimpl.</div></div>
+<div class="kpi"><div class="kpi-val">Dia 20</div><div class="kpi-lbl">Pagamento indenização</div></div>
+</div>
+</div>
+<div class="card" style="margin-bottom:20px;border-color:rgba(59,126,248,.3);background:linear-gradient(135deg,#0d1e42 0%,#0a173a 100%)">
+<div class="card-head">
+<div class="chip chip-blue" style="width:44px;height:44px;font-size:22px">🏷️</div>
+<div><div class="card-ttl" style="font-size:16px">Taxa de Adesão</div><div class="card-sub">Entenda o que é e para que serve</div></div>
+</div>
+<div class="g2" style="margin:0">
+<div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">O que é a Taxa de Adesão?</div>
+<div class="hbox-txt">A taxa de adesão é um valor cobrado <strong>uma única vez</strong> no momento da filiação à Nova Proteção. Ela representa o custo administrativo do processo de cadastro, análise do veículo e inclusão do associado no sistema de proteção patrimonial mutualista.<br/><br/>É diferente da mensalidade: <strong>não cobre sinistros</strong> e <strong>não é restituída</strong> em caso de desfiliação.</div>
+</div>
+<div class="hbox hbox-green" style="margin-top:10px">
+<div class="hbox-ttl">Para que serve?</div>
+<div class="hbox-txt">
+            • Custeio do cadastro inicial do associado e do veículo<br/>
+            • Análise e processamento da documentação de filiação<br/>
+            • Configuração do perfil no sistema de gerenciamento<br/>
+            • Ativação da cobertura após o período de carência de 24h
+          </div>
+</div>
+</div>
+<div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">⚠️ Pontos importantes</div>
+<div class="hbox-txt">
+            • Cobrada <strong>uma única vez</strong> no ato da filiação<br/>
+            • <strong>Não substitui</strong> a mensalidade — são cobranças distintas<br/>
+            • Pode ser exigida novamente em caso de inadimplência superior a 90 dias (novo cadastro)
+          </div>
+</div>
+</div>
+</div>
+</div>
+<div class="g4">
+<div class="icon-card" onclick="go('fluxograma',null)">
+<div class="big-icon">📊</div>
+<div class="ic-ttl">Fluxograma de Sinistro</div>
+<div class="ic-desc">Veja o caminho completo para acionar sua cobertura</div>
+</div>
+<div class="icon-card" onclick="go('comunicar',null)">
+<div class="big-icon">🚨</div>
+<div class="ic-ttl">Comunicar Evento</div>
+<div class="ic-desc">Passo a passo para registrar um sinistro</div>
+</div>
+<div class="icon-card" onclick="go('documentos',null)">
+<div class="big-icon">📁</div>
+<div class="ic-ttl">Documentos</div>
+<div class="ic-desc">Checklists interativos por tipo de sinistro</div>
+</div>
+<div class="icon-card" onclick="go('assistencia',null)">
+<div class="big-icon">🔧</div>
+<div class="ic-ttl">Assistência 24h</div>
+<div class="ic-desc">Guincho, pane, chaveiro e transporte</div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">⚡</div><div><div class="card-ttl">Primeiros Passos Urgentes</div><div class="card-sub">Faça isso nos primeiros dias</div></div></div>
+<div class="step-row">
+<div class="step-n sn-red">!</div>
+<div><div class="step-ttl">Instalar rastreador/antifurto</div><div class="step-desc">Se obrigatório para seu veículo, envie o comprovante em até <strong>30 dias</strong>. Sem isso, roubo e furto <strong>não têm cobertura</strong>.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-orange">2</div>
+<div><div class="step-ttl">Atualizar e-mail, telefone e WhatsApp</div><div class="step-desc">Boletos e notificações são enviados para esses contatos. Mantê-los atualizados é sua responsabilidade.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-blue">3</div>
+<div><div class="step-ttl">Anotar data de vencimento da mensalidade</div><div class="step-desc">Dia 5 ou 15, conforme sua data de filiação. Após 5 dias de atraso, a cobertura é suspensa automaticamente.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-blue">4</div>
+<div><div class="step-ttl">Salvar contato de emergência</div><div class="step-desc">Assistência 24h via 0800. Portal: www.NovaProteção.org.br — disponível para boletos e suporte.</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📱</div><div><div class="card-ttl">Canais de Atendimento</div><div class="card-sub">Como falar com a Nova Proteção</div></div></div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:center;gap:12px;padding:11px;background:rgba(255,255,255,.04);border-radius:10px;border:1px solid var(--border2)">
+<span style="font-size:22px">🌐</span><div><div style="font-size:13px;font-weight:600">Portal do Associado</div><div style="font-size:11px;color:var(--gray)">www.NovaProteção.org.br</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:11px;background:rgba(255,255,255,.04);border-radius:10px;border:1px solid var(--border2)">
+<span style="font-size:22px">📱</span><div><div style="font-size:13px;font-weight:600">Administrativo</div><div style="font-size:12px;font-weight:800;color:#34d399">📞 (11) 3475-0812</div><div style="font-size:11px;color:var(--gray)">Atendimento comercial e dúvidas</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:11px;background:rgba(59,126,248,.08);border-radius:10px;border:1px solid rgba(59,126,248,.25)">
+<span style="font-size:22px">🚑</span><div><div style="font-size:13px;font-weight:600;color:#60a5fa">Assistência 24h — Utiliza</div><div style="font-size:11px;color:var(--gray)"><a class="__cf_email__" data-cfemail="fd9c8e8e948e8998939e949c8889949194879cbd9a909c9491d39e9290" href="/cdn-cgi/l/email-protection">[email protected]</a></div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:11px;background:rgba(255,255,255,.04);border-radius:10px;border:1px solid var(--border2)">
+<span style="font-size:22px">🏢</span><div><div style="font-size:13px;font-weight:600">Sede Física</div><div style="font-size:11px;color:var(--gray)">Atendimento presencial para sinistros e desfiliação</div></div>
+</div>
+<div class="hbox hbox-blue" style="margin:0">
+<div class="hbox-ttl">🔍 Verificar cadastro SUSEP</div>
+<div class="hbox-txt">Consulte nosso CNPJ em www.susep.gov.br para confirmar nosso registro oficial.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="alert alert-w">
+<div class="alert-icon">⚠️</div>
+<div><div class="alert-ttl">Período de Carência — 24 horas</div><div class="alert-txt">Sua cobertura inicia <strong>24 horas após a assinatura</strong> do contrato e pagamento da taxa de filiação. Nas primeiras 30 horas, pedidos de assistência com defeitos pré-existentes detectados no cadastro terão coparticipação de <strong>50% do serviço</strong>, pago antecipadamente.</div></div>
+</div>
+</div><div class="contract-section" id="sec-onboarding">
+<div class="hero">
+<div class="hero-title">🎯 Meu Onboarding — Integração Completa</div>
+<div class="hero-desc">Acompanhe seu progresso de integração como novo associado e garanta que todas as etapas foram cumpridas.</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-green">✅</div><div><div class="card-ttl">Etapas Concluídas</div></div></div>
+<div class="step-row">
+<div class="step-n sn-green">✓</div>
+<div><div class="step-ttl">Assinatura do Contrato de Participação</div><div class="step-desc">Documento assinado digitalmente (DocuSign, Clicksign ou equivalente), com plena validade legal conforme MP nº 2.200-2/2001.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-green">✓</div>
+<div><div class="step-ttl">Pagamento da Taxa de Filiação</div><div class="step-desc">Taxa paga e registrada. Destina-se exclusivamente à cobertura dos custos administrativos do cadastro — não se confunde com mensalidade.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-green">✓</div>
+<div><div class="step-ttl">Cadastro no Sistema de Gerenciamento</div><div class="step-desc">Dados do associado e do veículo registrados no sistema. Proteção ativada após 24 horas.</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⏳</div><div><div class="card-ttl">Etapas Pendentes</div></div></div>
+<div class="step-row">
+<div class="step-n sn-orange">!</div>
+<div><div class="step-ttl">Instalação do Rastreador / Antifurto</div><div class="step-desc"><strong>Prazo: até 30 dias</strong> da filiação. Apresentar nota fiscal ou recibo de instalação. Após esse prazo, é necessária inspeção por colaborador. Sem instalação: <strong>sem cobertura para roubo/furto</strong>.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-orange">2</div>
+<div><div class="step-ttl">Atualização dos Dados de Contato</div><div class="step-desc">Confirmar e-mail, telefone fixo e WhatsApp no portal. Boletos são emitidos digitalmente — é sua responsabilidade manter os dados atualizados.</div></div>
+</div>
+<div class="step-row">
+<div class="step-n sn-blue">3</div>
+<div><div class="step-ttl">Vistoria do Veículo</div><div class="step-desc">Registro fotográfico/vídeo das condições atuais do veículo para documentar avarias pré-existentes. Avarias previamente constatadas serão descontadas em indenizações futuras.</div></div>
+</div>
+</div>
+</div>
+<div class="sec-lbl">Declarações e Ciências Obrigatórias</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📜</div><div><div class="card-ttl">O que você declarou ao assinar</div></div></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Informações transmitidas de forma clara e precisa</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Critérios de depreciação explicados</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Prazos de carência comunicados</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Lista de exclusões apresentada</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Valor e obrigatoriedade da franquia explicados</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Possibilidade de uso de peças usadas informada</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Natureza mutualista (não é seguro) esclarecida</div></div>
+<div class="doc-item checked"><div class="doc-cb">✓</div><div class="doc-label">Consequências da inadimplência apresentadas</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-cyan">🔐</div><div><div class="card-ttl">Autorização LGPD</div></div></div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Seus dados serão utilizados para:</div>
+<div class="hbox-txt">
+          • Emissão de mensalidades e boletos<br/>
+          • Envio de e-mails e SMS<br/>
+          • Transmissão a prestadores terceirizados para efetivação dos serviços<br/>
+          • Cadastro em sistema de gerenciamento<br/><br/>
+<strong>Os dados permanecem cadastrados enquanto você for associado.</strong> Podem ser anonimizados mediante solicitação (Lei 13.709/LGPD).
+        </div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-contrato">
+<div class="hero">
+<div class="hero-title">📋 Contrato de Participação</div>
+<div class="hero-desc">Entenda o que é a Nova Proteção, como funciona e o que o Termo de Filiação estabelece desde o primeiro dia.</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">🏛️</div><div><div class="card-ttl">O que é a Nova Proteção?</div><div class="card-sub">Natureza jurídica da associação</div></div></div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Associação Civil de Proteção Patrimonial Mutualista</div>
+<div class="hbox-txt">A Nova Proteção é uma <strong>associação civil sem fins lucrativos</strong>, constituída com base no Art. 5º, XVII a XXI da Constituição Federal, Arts. 53 a 61 do Código Civil Brasileiro e Lei Complementar nº 213/2025.<br/><br/>Suas operações de proteção patrimonial mutualista <strong>NÃO se caracterizam como operações de seguro</strong> — trata-se de um sistema de rateio coletivo das despesas entre os próprios associados.</div>
+</div>
+<div class="hbox hbox-green">
+<div class="hbox-ttl">Como funciona o mutualismo?</div>
+<div class="hbox-txt">Cada associado contribui mensalmente com uma quota-parte. Quando um membro sofre um sinistro coberto, as despesas são rateadas entre todos. Assim, o valor pago não "sobra" — ele custeia as despesas reais do grupo no mês anterior.</div>
+</div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">📡 Registro na SUSEP</div>
+<div class="hbox-txt">A Nova Proteção é cadastrada na SUSEP (Superintendência de Seguros Privados). Para verificar: acesse <strong>www.susep.gov.br</strong> e insira o CNPJ da associação.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📄</div><div><div class="card-ttl">Início do Termo de Filiação</div><div class="card-sub">O que acontece ao assinar?</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-blue">1</div><div class="tl-content"><div class="tl-time">Assinatura digital</div><div class="tl-ttl">Validade legal plena</div><div class="tl-txt">O contrato assinado digitalmente (DocuSign, Clicksign ou equivalente) tem plena validade legal conforme MP nº 2.200-2/2001.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-orange">2</div><div class="tl-content"><div class="tl-time">Taxa de filiação</div><div class="tl-ttl">Pagamento do cadastro</div><div class="tl-txt">A taxa de filiação é única, destinada exclusivamente a cobrir os custos administrativos do cadastro. Não se confunde com mensalidade e não é restituída.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">3</div><div class="tl-content"><div class="tl-time">+24 horas</div><div class="tl-ttl">Cobertura iniciada</div><div class="tl-txt">A proteção entra em vigor 24 horas após a assinatura e quitação da taxa. Nas primeiras 30 horas, defeitos pré-existentes detectados implicam coparticipação de 50%.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">4</div><div class="tl-content"><div class="tl-time">Associado ativo</div><div class="tl-ttl">Vigência contínua</div><div class="tl-txt">O contrato tem vigência indeterminada, renovado automaticamente pelo pagamento de cada mensalidade.</div></div></div>
+</div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-cyan">📜</div><div><div class="card-ttl">Declarações Prestadas na Filiação</div></div></div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Informações transmitidas de forma clara e precisa</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Critérios de depreciação explicados</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Prazos de carência comunicados</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Lista de exclusões apresentada</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Obrigatoriedade e valor da franquia explicados</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Possibilidade de uso de peças usadas informada</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Natureza mutualista (não é seguro) esclarecida</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Consequências da inadimplência apresentadas</div></div>
+<div class="doc-item checked" style="cursor:default"><div class="doc-cb">✓</div><div class="doc-label">Autorização para coleta e uso de dados (LGPD)</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⚖️</div><div><div class="card-ttl">Obrigações do Associado</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">1</div><div><div class="step-ttl">Pagar mensalidade em dia</div><div class="step-desc">Vencimento no dia 5 ou 15. Atraso superior a 5 dias corridos suspende a cobertura automaticamente.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">2</div><div><div class="step-ttl">Manter dados cadastrais atualizados</div><div class="step-desc">E-mail, telefone e endereço devem estar sempre corretos. A falta do boleto não isenta o pagamento.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">3</div><div><div class="step-ttl">Comunicar sinistros imediatamente</div><div class="step-desc">Registrar BO e comunicar à associação no mesmo dia do evento.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">4</div><div><div class="step-ttl">Cooperar com sindicâncias</div><div class="step-desc">Fornecer informações verdadeiras, comparecer a entrevistas e disponibilizar o veículo para vistoria.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">5</div><div><div class="step-ttl">Não prestar informações falsas</div><div class="step-desc">Fraude ou omissão resulta em exclusão da associação e medidas judiciais, com possível multa de até 5x a franquia.</div></div></div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-mensalidade">
+<div class="hero">
+<div class="hero-title">💳 Mensalidades e Desfiliação</div>
+<div class="hero-desc">Tudo sobre pagamento mensal, prazos, inadimplência e como encerrar sua filiação corretamente.</div>
+<div class="hero-kpis">
+<div class="kpi"><div class="kpi-val">Dia 5</div><div class="kpi-lbl">ou Dia 15</div></div>
+<div class="kpi"><div class="kpi-val">5 dias</div><div class="kpi-lbl">Tolerância inadimpl.</div></div>
+<div class="kpi"><div class="kpi-val">2 dias</div><div class="kpi-lbl">Reativação (úteis)</div></div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">💳</div><div><div class="card-ttl">Como funciona a mensalidade?</div></div></div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Rateio das despesas do mês anterior</div>
+<div class="hbox-txt">A mensalidade não é um valor fixo absoluto — ela representa o rateio das despesas reais do grupo no mês anterior. O valor pode variar conforme o volume de sinistros do período.</div>
+</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Data de Filiação</th><th>1º Vencimento</th><th>Dia de Vencimento</th></tr></thead>
+<tbody>
+<tr><td>Até dia 22 do mês</td><td>Mês seguinte</td><td><span class="tag tb">Dia 5</span></td></tr>
+<tr><td>Dia 23 ao último dia</td><td>Segundo mês seguinte</td><td><span class="tag tb">Dia 5</span></td></tr>
+<tr><td>Conforme ficha de filiação</td><td>Conforme acordo</td><td><span class="tag tb">Dia 15</span></td></tr>
+</tbody>
+</table></div>
+<div class="hbox hbox-yellow" style="margin-top:12px">
+<div class="hbox-ttl">⚠️ Responsabilidade do boleto</div>
+<div class="hbox-txt">É sua responsabilidade solicitar o boleto caso não o receba. Disponível no portal <strong>www.NovaProteção.org.br</strong>. A <strong>ausência do boleto NÃO isenta o pagamento</strong>.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">⏱</div><div><div class="card-ttl">Inadimplência — Consequências</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Prazo em atraso</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>1–4 dias</td><td><span class="tag ty">⚠️ Em mora — pague urgente</span></td></tr>
+<tr><td>5+ dias corridos</td><td><span class="tag tr">⛔ Cobertura suspensa</span></td></tr>
+<tr><td>Após pagamento</td><td><span class="tag tb">2 dias úteis + vistoria</span></td></tr>
+<tr><td>Mais de 90 dias</td><td><span class="tag tr">Nova taxa de cadastro</span></td></tr>
+</tbody>
+</table></div>
+<div class="hbox hbox-red" style="margin-top:12px">
+<div class="hbox-ttl">Cláusula Resolutiva Expressa (Art. 474 CC)</div>
+<div class="hbox-txt">Opera automaticamente, sem necessidade de notificação judicial ou extrajudicial. A cobertura cessa de pleno direito após 5 dias corridos sem pagamento.</div>
+</div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">📹 Vistoria obrigatória para reativação</div>
+<div class="hbox-txt">Vídeo com <strong>data/hora visíveis</strong>, filmagem das 4 laterais, frente e traseira, portas e vidros fechados. Sem corte, pausa ou intercorrência. Sem este vídeo, o pagamento em atraso não será aceito.</div>
+</div>
+</div>
+</div>
+<div class="card" style="margin-bottom:18px">
+<div class="card-head"><div class="chip chip-orange">🚪</div><div><div class="card-ttl">Desfiliação — Como encerrar a filiação</div></div></div>
+<div class="g2" style="margin-top:0">
+<div>
+<div class="sec-lbl">Procedimento de Desfiliação</div>
+<div class="step-row"><div class="step-n sn-blue">1</div><div><div class="step-ttl">Comparecer à sede presencialmente ou solicitar através dos canais de comunicações</div><div class="step-desc">A desfiliação deve ser solicitada presencialmente na sede da Nova Proteção ou por WhatsApp, e-mail ou telefone.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">2</div><div><div class="step-ttl">Quitar todas as mensalidades em aberto</div><div class="step-desc">Caso tenha débitos em nome do titular da proteção, devem ser quitados ou, não havendo a quitação após a desfiliação, poderá ser incluso junto aos órgãos de proteção ao crédito.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">3</div><div><div class="step-ttl">Assinar o termo de desfiliação digitalmente com documento de identificação ao lado do rosto</div><div class="step-desc">Documento oficial que encerra o vínculo contratual. A partir da assinatura, a cobertura cessa imediatamente. Somente o titular da proteção poderá solicitar a desfiliação.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">4</div><div><div class="step-ttl">Devolver carteirinha/adesivos (se aplicável)</div><div class="step-desc">Materiais físicos fornecidos pela associação devem ser devolvidos no ato da desfiliação.</div></div></div>
+</div>
+<div>
+<div class="alert alert-r">
+<div class="alert-icon">❗</div>
+<div><div class="alert-ttl">Sem restituição de mensalidades pagas</div><div class="alert-txt">As mensalidades pagas referem-se ao rateio de despesas já incorridas pelo grupo. Não há devolução de valores pagos ao se desfilicar.</div></div>
+</div>
+<div class="alert alert-w">
+<div class="alert-icon">⚠️</div>
+<div><div class="alert-ttl">Sinistro em aberto impede desfiliação</div><div class="alert-txt">Se houver processo de sinistro em andamento, a desfiliação só pode ocorrer após conclusão total do processo.</div></div>
+</div>
+<div class="alert alert-i">
+<div class="alert-icon">ℹ️</div>
+<div><div class="alert-ttl">Inscrição em cadastro de inadimplentes</div><div class="alert-txt">A Nova Proteção pode inscrever o nome do associado inadimplente no SPC/Serasa e realizar protesto em cartório.</div></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-franquia">
+<div class="hero">
+<div class="hero-title">🪙 Franquias</div>
+<div class="hero-desc">Entenda o que é a franquia, como é paga, quando dobra e como isso impacta seu processo de sinistro.</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">🪙</div><div><div class="card-ttl">O que é a Franquia?</div></div></div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Definição</div>
+<div class="hbox-txt">A franquia é um valor pago pelo associado no momento do acionamento de qualquer cobertura. Representa uma maior participação do causador da despesa nos custos coletivos do grupo mutualista. Ela desestimula acionamentos desnecessários e mantém a sustentabilidade do fundo.</div>
+</div>
+<div class="hbox hbox-green">
+<div class="hbox-ttl">Onde está o valor da minha franquia?</div>
+<div class="hbox-txt">O valor exato está registrado na sua <strong>Ficha de Filiação</strong>, assinada no momento da contratação. Varia conforme o grupo de socorro contratado.</div>
+</div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">GNV — Acréscimo de franquia</div>
+<div class="hbox-txt">Se você optou pelo grupo de cobertura de GNV, ao acionar essa cobertura há um acréscimo de <strong>1% sobre o valor da franquia</strong>.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">💳</div><div><div class="card-ttl">Como e quando pagar a franquia</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-orange">1</div><div class="tl-content"><div class="tl-time">Obrigação prévia</div><div class="tl-ttl">Pagar ANTES do reparo ou indenização</div><div class="tl-txt">A franquia deve ser paga antecipadamente à Nova Proteção. Sem o pagamento, o processo não avança — nenhuma autorização de reparo ou indenização é emitida.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">2</div><div class="tl-content"><div class="tl-time">Prazo</div><div class="tl-ttl">Até 10 dias após o sinistro</div><div class="tl-txt">O pagamento deve ser efetuado dentro dos primeiros 10 dias após o evento, junto com a entrega da documentação.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">3</div><div class="tl-content"><div class="tl-time">Forma</div><div class="tl-ttl">Conforme instrução da Nova Proteção</div><div class="tl-txt">Boleto bancário, PIX ou depósito conforme orientado pelo Departamento de Sinistros.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-red">!</div><div class="tl-content"><div class="tl-time">Atenção</div><div class="tl-ttl">Pago → não reembolsado</div><div class="tl-txt">Uma vez paga a franquia e iniciado o processo, não há devolução mesmo que você desista do reparo ou da indenização.</div></div></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">⚠️</div><div><div class="card-ttl">Quando a Franquia é DOBRADA?</div><div class="card-sub">Situações que resultam em 2x o valor original</div></div></div>
+<div class="g3" style="margin-top:10px">
+<div style="padding:14px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:11px">
+<div style="font-size:22px;margin-bottom:8px">🪪</div>
+<div style="font-size:13px;font-weight:700;margin-bottom:5px">CNH vencida ou fora da categoria</div>
+<div style="font-size:12px;color:var(--gray)">Condutor com habilitação vencida ou dirigindo em categoria não habilitada no momento do sinistro.</div>
+</div>
+<div style="padding:14px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:11px">
+<div style="font-size:22px;margin-bottom:8px">🚦</div>
+<div style="font-size:13px;font-weight:700;margin-bottom:5px">Infração gravíssima comprovada</div>
+<div style="font-size:12px;color:var(--gray)">Infração gravíssima relacionada ao sinistro (ex: semáforo vermelho, velocidade acima de 50% do limite).</div>
+</div>
+<div style="padding:14px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:11px">
+<div style="font-size:22px;margin-bottom:8px">🍺</div>
+<div style="font-size:13px;font-weight:700;margin-bottom:5px">Recusa ao bafômetro</div>
+<div style="font-size:12px;color:var(--gray)">Recusa ao teste do bafômetro quando solicitado pela autoridade de trânsito no local do acidente.</div>
+</div>
+<div style="padding:14px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:11px">
+<div style="font-size:22px;margin-bottom:8px">📅</div>
+<div style="font-size:13px;font-weight:700;margin-bottom:5px">Reabertura após 30 dias</div>
+<div style="font-size:12px;color:var(--gray)">Processo reaberto com o mesmo BO após o prazo de 30 dias do evento.</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-cobertura">
+<div class="hero">
+<div class="hero-title">🛡️ Coberturas da Nova Proteção</div>
+<div class="hero-desc">Conheça cada cobertura disponível, suas condições e o que está incluído na sua proteção patrimonial.</div>
+</div>
+<div class="g4">
+<div class="icon-card"><div class="big-icon">💥</div><div class="ic-ttl">Colisão</div><div class="ic-desc">Danos por colisão, capotamento ou abalroamento com outro veículo ou objeto fixo</div></div>
+<div class="icon-card"><div class="big-icon">🔓</div><div class="ic-ttl">Roubo e Furto</div><div class="ic-desc">Subtração do veículo completo por roubo ou furto qualificado</div></div>
+<div class="icon-card"><div class="big-icon">🌧</div><div class="ic-ttl">Fenômenos Naturais</div><div class="ic-desc">Queda de árvore, raio, granizo e enchentes sem alerta público</div></div>
+<div class="icon-card"><div class="big-icon">🔧</div><div class="ic-ttl">Reparo Parcial</div><div class="ic-desc">Danos com custo de reparo abaixo de 70% da tabela FIPE</div></div>
+<div class="icon-card"><div class="big-icon">💰</div><div class="ic-ttl">Indenização Integral</div><div class="ic-desc">Perda total: danos ≥ 70% do valor FIPE pelo ano de fabricação</div></div>
+<div class="icon-card"><div class="big-icon">🪟</div><div class="ic-ttl">Vidros (opcional)</div><div class="ic-desc">Para-brisas, vidros laterais, traseiros, faróis e retrovisores</div></div>
+<div class="icon-card"><div class="big-icon">👥</div><div class="ic-ttl">Danos a Terceiros (opcional)</div><div class="ic-desc">Cobertura material dos danos causados a terceiros em acidente</div></div>
+<div class="icon-card"><div class="big-icon">⛽</div><div class="ic-ttl">Kit GNV (opcional)</div><div class="ic-desc">Cobertura do kit GNV instalado conforme normas IMETRO</div></div>
+</div>
+<div class="sec-lbl">Detalhamento de cada cobertura</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">💥</div><div><div class="card-ttl">Colisão e Capotamento</div></div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">✅ Inclui:</div><div class="hbox-txt">• Colisão com outro veículo ou objeto fixo<br/>• Capotamento<br/>• Abalroamento<br/>• Incêndio resultante diretamente da colisão</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">❌ Não inclui:</div><div class="hbox-txt">• Condutor sem CNH, sob efeito de álcool/drogas<br/>• Corridas, apostas, rachas<br/>• Velocidade acima de 50% do limite<br/>• Abandono do local do acidente<br/>• Dano doloso (intencional)</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">🔓</div><div><div class="card-ttl">Roubo e Furto</div></div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">✅ Inclui:</div><div class="hbox-txt">• Roubo (com violência ou grave ameaça)<br/>• Furto simples do veículo completo<br/>• Danos ao veículo recuperado após o roubo</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">❌ Não inclui:</div><div class="hbox-txt">• Furto qualificado (abuso de confiança/fraude)<br/>• Veículo destrancado ou com chave na ignição<br/>• Roubo por familiar/dependente econômico<br/>• Sem rastreador obrigatório instalado</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">🌧</div><div><div class="card-ttl">Fenômenos Naturais</div></div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">✅ Inclui:</div><div class="hbox-txt">• Queda de árvore ou poste por chuva<br/>• Granizo<br/>• Enchentes sem alerta de autoridade pública<br/>• Raio (perda total)</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">❌ Não inclui:</div><div class="hbox-txt">• Furacão, ciclone, terremoto, erupção vulcânica<br/>• Enchentes em área com alerta já divulgado<br/>• Veículo submerso em balsa/canoagem</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">🔧</div><div><div class="card-ttl">Reparo Parcial</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Condição:</div><div class="hbox-txt">Custo do reparo <strong>inferior a 70% do valor FIPE</strong> pelo ano de fabricação. Reparo realizado em oficina credenciada, com prioridade para peças usadas/similares.</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Veículo de preferência:</div><div class="hbox-txt">Se preferir oficina de sua escolha, a Nova Proteção realiza o orçamento — diferença de custo fica por sua conta.</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-green">💰</div><div><div class="card-ttl">Indenização Integral (Perda Total)</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Condição:</div><div class="hbox-txt">Acionada quando o valor do conserto atinge ou ultrapassa <strong>70% do valor FIPE</strong> pelo ano de fabricação. Pagamento no <strong>dia 20</strong> do mês, prazo de 45 dias úteis após entrega da documentação.</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Deduções aplicadas:</div><div class="hbox-txt">Avarias pré-existentes, IPVA/multas em aberto, franquia, depreciações conforme tabela específica (ver Ressarcimento).</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-cyan">🚘</div><div><div class="card-ttl">Assistência 24 Horas</div></div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">✅ Inclui:</div><div class="hbox-txt">• Reboque após pane ou sinistro<br/>• Recarga de bateria<br/>• Troca de pneus (usando estepe)<br/>• Chaveiro<br/>• Pane seca<br/>• Transporte executivo (até R$100/4 pessoas)<br/>• Hotel e transporte a +150km do domicílio</div></div>
+<div style="font-size:12px;color:var(--gray);padding:10px 0">📞 Acionar: <strong>0800 007 0700</strong></div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-exclusoes"><div class="hero"><div class="hero-title">⛔ Exclusões</div></div>
+<div class="g2">
+<div class="card"><div class="card-head"><div class="chip chip-red">🚫</div><div><div class="card-ttl">Exclusões por Conduta</div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Dirigir sem CNH ou com CNH suspensa</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Uso de bebida alcoólica ou drogas</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Fuga de autoridade pública</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Corridas, apostas, rachas</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Dano doloso (intencional)</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Abandono do veículo em local ermo</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Veículo contínuo em tráfego com danos graves</div>
+</div>
+</div>
+<div class="card"><div class="card-head"><div class="chip chip-orange">⚙️</div><div><div class="card-ttl">Exclusões por Item/Situação</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🔊 Som automotivo</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">📺 DVD/Tela LCD</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🎒 Objetos dentro do carro</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🛞 Pneus/rodas isolados</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">⚖️ Responsabilidade civil (sem opção)</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">⏱ Lucros cessantes</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🌋 Terremoto/vulcão</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🌍 Fora do Brasil</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🎨 Apenas pintura</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">💔 Roubo por familiar</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🪟 Películas/insulfilme</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🛺 Carga transportada</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">🏎 Blindagem</span>
+<span style="background:rgba(255,255,255,.05);padding:6px 12px;border-radius:20px;font-size:11.5px">⚡ Dano mecânico/elétrico pré-existente</span>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-veiculo">
+<div class="hero">
+<div class="hero-title">🚗 Tipos de Veículo</div>
+<div class="hero-desc">Regras específicas e depreciações aplicáveis por tipo de veículo. Conheça as condições do seu.</div>
+</div>
+<div class="g4">
+<div class="icon-card"><div class="big-icon">🚗</div><div class="ic-ttl">Veículo Particular</div><div class="ic-desc">Uso pessoal/familiar — condições padrão sem depreciação adicional</div></div>
+<div class="icon-card"><div class="big-icon">🚕</div><div class="ic-ttl">Táxi</div><div class="ic-desc">Uso comercial de passageiros — depreciação de 20% na indenização</div></div>
+<div class="icon-card"><div class="big-icon">📦</div><div class="ic-ttl">Locação / Frota</div><div class="ic-desc">Veículos utilizados para locação — depreciação de 20%</div></div>
+<div class="icon-card"><div class="big-icon">🏫</div><div class="ic-ttl">Autoescola</div><div class="ic-desc">Veículos de instrução de direção — depreciação de 20%</div></div>
+<div class="icon-card"><div class="big-icon">♿</div><div class="ic-ttl">PCD</div><div class="ic-desc">Pessoa com deficiência — depreciação de 15% na indenização</div></div>
+<div class="icon-card"><div class="big-icon">🌾</div><div class="ic-ttl">Produtor Rural</div><div class="ic-desc">Veículo com isenção fiscal de produtor rural — depreciação de 15%</div></div>
+<div class="icon-card"><div class="big-icon">🏢</div><div class="ic-ttl">MEI</div><div class="ic-desc">Microempreendedor Individual — depreciação de 15%</div></div>
+<div class="icon-card"><div class="big-icon">🔨</div><div class="ic-ttl">Leilão (colisão/recuperado)</div><div class="ic-desc">Veículos adquiridos em leilão com histórico de sinistro — depreciação de 30%</div></div>
+<div class="icon-card"><div class="big-icon">⚖️</div><div class="ic-ttl">Leilão busca/apreensão</div><div class="ic-desc">Adquirido em leilão por busca e apreensão — depreciação de 15%</div></div>
+<div class="icon-card"><div class="big-icon">🔧</div><div class="ic-ttl">Chassi Remarcado (REM)</div><div class="ic-desc">Chassi com alteração registrada — depreciação de 30%</div></div>
+<div class="icon-card"><div class="big-icon">📱</div><div class="ic-ttl">Aplicativo (Uber, etc.)</div><div class="ic-desc">Motorista de app com plano específico — plano diferenciado</div></div>
+<div class="icon-card"><div class="big-icon">🆕</div><div class="ic-ttl">Veículo 0km</div><div class="ic-desc">Até 90 dias da nota fiscal — indenização pelo valor da NF, não pela FIPE</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">📊</div><div><div class="card-ttl">Tabela de Depreciações por Tipo</div><div class="card-sub">Descontadas da indenização integral</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Tipo de Veículo</th><th>Depreciação</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>🚗 Particular padrão</td><td><span class="tag tg">0%</span></td><td>Sem depreciação adicional</td></tr>
+<tr><td>🚕 Taxi / Locação / Plotado / Autoescola</td><td><span class="tag ty">-20%</span></td><td>Uso comercial intensivo</td></tr>
+<tr><td>♿ PCD / Produtor Rural / MEI</td><td><span class="tag ty">-15%</span></td><td>Isenção fiscal específica</td></tr>
+<tr><td>🔨 Leilão (colisão/sinistro/recuperado)</td><td><span class="tag tr">-30%</span></td><td>Histórico de dano estrutural</td></tr>
+<tr><td>⚖️ Leilão busca/apreensão</td><td><span class="tag ty">-15%</span></td><td>Procedimento judicial</td></tr>
+<tr><td>🔧 Chassi Remarcado (REM)</td><td><span class="tag tr">-30%</span></td><td>Identificação alterada</td></tr>
+<tr><td>🔥 Encontrado incendiado (pós-roubo)</td><td><span class="tag tr">-30%</span></td><td>Dano adicional ao veículo</td></tr>
+<tr><td>🆕 Veículo 0km (até 90 dias da NF)</td><td><span class="tag tg">Valor NF</span></td><td>Indenizado pelo valor da nota fiscal</td></tr>
+</tbody>
+</table></div>
+<div class="alert alert-i" style="margin-top:14px">
+<div class="alert-icon">ℹ️</div>
+<div><div class="alert-ttl">Base de cálculo: SEMPRE pelo ano de fabricação</div><div class="alert-txt">Ex: veículo fabricado em 2018, modelo 2019 — a FIPE usada é a do <strong>ano 2018</strong>. A responsabilidade tributária (IPVA, isenções fiscais) pela natureza do veículo é exclusiva do associado.</div></div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-fluxograma">
+<div class="hero">
+<div class="hero-title">📊 Fluxograma Completo de Sinistro</div>
+<div class="hero-desc">Visualize o caminho completo desde o evento até o recebimento da indenização ou conclusão do reparo.</div>
+</div>
+<div class="tab-bar">
+<div class="tab-btn active" onclick="switchTab(this,'ftab-geral')">🗂 Geral</div>
+<div class="tab-btn" onclick="switchTab(this,'ftab-colisao')">💥 Colisão</div>
+<div class="tab-btn" onclick="switchTab(this,'ftab-roubo')">🔓 Roubo/Furto</div>
+<div class="tab-btn" onclick="switchTab(this,'ftab-total')">🏚 Perda Total</div>
+<div class="tab-btn" onclick="switchTab(this,'ftab-inadimp')">🔴 Inadimplência</div>
+</div>
+<!-- TAB GERAL -->
+<div class="tab-pane active" id="ftab-geral">
+<div class="g2">
+<div>
+<div class="sec-lbl">Fluxo Principal</div>
+<div class="flow-wrap">
+<div class="flow-node start"><div class="flow-ttl">🚗 Ocorreu um Evento</div><div class="flow-desc">Colisão, roubo, furto, dano por fenômeno natural...</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🚔 1. Comunicar à Polícia (IMEDIATAMENTE)</div><div class="flow-desc">Registrar Boletim de Ocorrência. Não abandone o local, salvo para atendimento médico.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📱 2. Comunicar à Nova Proteção (IMEDIATAMENTE)</div><div class="flow-desc">Telefone, WhatsApp ou portal. Informe o protocolo para acionar assistência 24h se necessário.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-split">
+<div class="flow-branch">
+<span class="flow-label fl-yes">✅ Adimplente</span>
+<div class="flow-arrow-line" style="height:14px;background:rgba(16,185,129,.3)"></div>
+<div class="flow-node end-ok" style="width:100%"><div class="flow-ttl" style="font-size:12px">Continua o processo</div></div>
+</div>
+<div class="flow-center-arrow">◀──────────────▶</div>
+<div class="flow-branch">
+<span class="flow-label fl-no">❌ Inadimplente</span>
+<div class="flow-arrow-line" style="height:14px;background:rgba(239,68,68,.3)"></div>
+<div class="flow-node end-bad" style="width:100%"><div class="flow-ttl" style="font-size:12px">⛔ Sem cobertura</div></div>
+</div>
+</div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📑 3. Reunir documentação (até 10 dias)</div><div class="flow-desc">Documentos exigidos + pagar franquia. Sem isso, o processo não avança.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🔍 4. Vistoria e Sindicância</div><div class="flow-desc">Perito/vistoriador avalia o veículo. Coopere com todas as solicitações.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-split">
+<div class="flow-branch">
+<span class="flow-label fl-yes">Danos ≥ 70%</span>
+<div class="flow-arrow-line" style="height:14px;background:rgba(59,126,248,.3)"></div>
+<div class="flow-node" style="width:100%;border-color:rgba(59,126,248,.4)"><div class="flow-ttl" style="font-size:12px">💰 Indenização Integral</div><div class="flow-desc" style="font-size:10.5px">Até 45 dias úteis. Pago no dia 20.</div></div>
+</div>
+<div class="flow-center-arrow">◀──────────────▶</div>
+<div class="flow-branch">
+<span class="flow-label fl-no">Danos &lt; 70%</span>
+<div class="flow-arrow-line" style="height:14px;background:rgba(16,185,129,.3)"></div>
+<div class="flow-node end-ok" style="width:100%"><div class="flow-ttl" style="font-size:12px">🔧 Reparo Parcial</div><div class="flow-desc" style="font-size:10.5px">Oficina credenciada. Prazo pela oficina.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="sec-lbl">Prazos Críticos</div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-red">⏱</div><div><div class="card-ttl">Timeline de 30 dias</div><div class="card-sub">Não cumprir = processo arquivado</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-red">🚔</div><div class="tl-content"><div class="tl-time">Dia 0 — Imediato</div><div class="tl-ttl">Registrar BO + Comunicar à Nova Proteção</div><div class="tl-txt">Obrigatório. Omissão injustificada pode resultar em negativa de cobertura.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-orange">📑</div><div class="tl-content"><div class="tl-time">Até Dia 10</div><div class="tl-ttl">Entregar documentação + Pagar franquia</div><div class="tl-txt">Todos os documentos exigidos. Sem pagamento da franquia, nada avança.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">✍️</div><div class="tl-content"><div class="tl-time">Dia 10 a 30</div><div class="tl-ttl">Confirmar interesse no reparo/indenização</div><div class="tl-txt">Se já pagou a franquia, deve prosseguir obrigatoriamente. Desistência não gera devolução da franquia.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">✅</div><div class="tl-content"><div class="tl-time">Após aprovação</div><div class="tl-ttl">Reparo ou pagamento da indenização</div><div class="tl-txt">Indenização integral paga no dia 20 do mês. Reparo: prazo definido pela oficina.</div></div></div>
+</div>
+</div>
+<div class="alert alert-r">
+<div class="alert-icon">❗</div>
+<div><div class="alert-ttl">Processo caduca após 30 dias!</div><div class="alert-txt">Se quiser reabrir após 30 dias com o mesmo BO, a franquia será <strong>2x o valor original</strong>.</div></div>
+</div>
+<div class="alert alert-w">
+<div class="alert-icon">⚠️</div>
+<div><div class="alert-ttl">Recusa de colaboração = arquivo do processo</div><div class="alert-txt">Se recusar entrevistas, perícia, entrega de documentos ou comparecer para sindicância: processo suspenso. Após 7 dias de persistência, o processo é arquivado por culpa exclusiva sua.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB COLISÃO -->
+<div class="tab-pane" id="ftab-colisao">
+<div class="g2">
+<div>
+<div class="sec-lbl">Fluxo — Colisão/Capotamento</div>
+<div class="flow-wrap">
+<div class="flow-node start"><div class="flow-ttl">💥 Colisão ou Capotamento</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🚔 Registrar BO imediatamente</div><div class="flow-desc">Não abandone o local. Chame a polícia.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📱 Comunicar à Nova Proteção</div><div class="flow-desc">Forneça protocolo para assistência 24h se precisar de guincho.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🪙 Pagar franquia (até 10 dias)</div><div class="flow-desc">Franquia conforme ficha de filiação. Se CNH vencida ou infração gravíssima: 2x a franquia.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📑 Entregar documentos (até 10 dias)</div><div class="flow-desc">CRLV, BO, CNH válida, comprovante de residência.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🔍 Vistoria/Laudo do perito</div><div class="flow-desc">Avaliação dos danos pelo técnico habilitado.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-split">
+<div class="flow-branch">
+<span class="flow-label fl-yes">≥70% FIPE</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(59,126,248,.3)"></div>
+<div class="flow-node" style="width:100%;border-color:rgba(59,126,248,.4)"><div class="flow-ttl" style="font-size:11.5px">💰 Indenização Integral</div><div class="flow-desc" style="font-size:10.5px">45 dias úteis. Dia 20.</div></div>
+</div>
+<div class="flow-center-arrow">◀──▶</div>
+<div class="flow-branch">
+<span class="flow-label fl-no">&lt;70% FIPE</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(16,185,129,.3)"></div>
+<div class="flow-node end-ok" style="width:100%"><div class="flow-ttl" style="font-size:11.5px">🔧 Reparo em Oficina</div><div class="flow-desc" style="font-size:10.5px">Credenciada. Peças usadas/similares prioritárias.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⚠️</div><div><div class="card-ttl">Atenção — Colisão</div></div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">SEM cobertura por colisão quando:</div><div class="hbox-txt">• Condutor sem CNH ou com CNH suspensa<br/>• Comprovado uso de álcool/drogas<br/>• Condutor deixou o local do acidente<br/>• Corridas, apostas, rachas<br/>• Velocidade &gt;50% acima do limite<br/>• Dano doloso (intencional)</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Franquia DOBRADA quando:</div><div class="hbox-txt">• CNH vencida ou fora da categoria<br/>• Infração gravíssima comprovada<br/>• Recusa ao bafômetro<br/>• Reabertura de processo após 30 dias</div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Incêndio após colisão:</div><div class="hbox-txt">Tem cobertura SOMENTE se o incêndio foi resultado direto da colisão com outro veículo. Incêndios espontâneos: sem cobertura.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB ROUBO/FURTO -->
+<div class="tab-pane" id="ftab-roubo">
+<div class="g2">
+<div>
+<div class="sec-lbl">Fluxo — Roubo ou Furto</div>
+<div class="flow-wrap">
+<div class="flow-node start"><div class="flow-ttl">🔓 Veículo Roubado ou Furtado</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">🚔 Registrar BO imediatamente</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📱 Comunicar à Nova Proteção</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">⏳ Aguardar 45 dias para localização</div><div class="flow-desc">A associação aguarda 45 dias corridos para possível localização do veículo.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-split">
+<div class="flow-branch">
+<span class="flow-label fl-yes">Veículo localizado</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(16,185,129,.3)"></div>
+<div class="flow-node end-ok" style="width:100%"><div class="flow-ttl" style="font-size:11.5px">🔧 Cobertura dos danos</div><div class="flow-desc" style="font-size:10.5px">Reparos cobertos (exceto acessórios). Franquia aplicada.</div></div>
+</div>
+<div class="flow-center-arrow">◀──▶</div>
+<div class="flow-branch">
+<span class="flow-label fl-no">Não localizado</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(59,126,248,.3)"></div>
+<div class="flow-node" style="width:100%;border-color:rgba(59,126,248,.4)"><div class="flow-ttl" style="font-size:11.5px">💰 Indenização</div><div class="flow-desc" style="font-size:10.5px">Mais 45 dias corridos p/ pagamento. Dia 20.</div></div>
+</div>
+</div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📑 Entregar documentação completa</div><div class="flow-desc">Documentos de indenização integral: CNH, BO, CRV, CRLV, chaves, certidão negativa DETRAN, etc.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node end-ok"><div class="flow-ttl">✅ Indenização paga no dia 20</div><div class="flow-desc">Valor base: Tabela FIPE pelo ano de fabricação, com deduções aplicáveis.</div></div>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">🔴</div><div><div class="card-ttl">Roubo/Furto — Requisitos Obrigatórios</div></div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">SEM cobertura para roubo/furto quando:</div><div class="hbox-txt">• Rastreador obrigatório não instalado<br/>• Furto qualificado (abuso de confiança/fraude)<br/>• Veículo emprestado e não devolvido<br/>• Veículo deixado destrancado ou com chaves na ignição<br/>• Roubo/furto por familiar/dependente econômico</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Depreciações aplicadas:</div><div class="hbox-txt">• Veículo de leilão (sinistro/recuperado): -30%<br/>• Veículo leilão busca/apreensão: -15%<br/>• Taxi, locação, plotado, autoescola: -20%<br/>• PCD, produtor rural, MEI: -15%<br/>• Chassi remarcado (REM): -30%<br/>• Encontrado incendiado após roubo: -30%</div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Relatório de rastreador obrigatório:</div><div class="hbox-txt">Para indenização integral, apresentar relatório com as <strong>últimas 100 posições</strong> do veículo, comprovando o funcionamento do equipamento.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB PERDA TOTAL -->
+<div class="tab-pane" id="ftab-total">
+<div class="card" style="margin-bottom:16px">
+<div class="card-head"><div class="chip chip-blue">🏚</div><div><div class="card-ttl">Perda Total — Como funciona?</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Definição</div><div class="hbox-txt">A indenização integral (perda total) ocorre quando o valor do conserto atingir ou ultrapassar <strong>70% do valor da FIPE pelo ano de fabricação</strong>. A Diretoria pode, a critério, optar pela indenização integral mesmo abaixo desse percentual.</div></div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">📊</div><div><div class="card-ttl">Cálculo da Indenização</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Situação</th><th>Ajuste</th></tr></thead>
+<tbody>
+<tr><td>Base de cálculo</td><td>Tabela FIPE (ano de fabricação)</td></tr>
+<tr><td>Avarias pré-existentes na vistoria</td><td>Desconto do valor</td></tr>
+<tr><td>IPVA, multas, licenciamento em aberto</td><td>Desconto do valor</td></tr>
+<tr><td>Franquia</td><td>Desconto do valor</td></tr>
+<tr><td>Veículo de leilão (colisão/sinistro)</td><td><span class="tag ty">-30%</span></td></tr>
+<tr><td>Veículo de leilão (busca/apreensão)</td><td><span class="tag ty">-15%</span></td></tr>
+<tr><td>Veículo 0km (até 90 dias/NF)</td><td><span class="tag tg">Valor NF</span></td></tr>
+</tbody>
+</table></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">💳</div><div><div class="card-ttl">Veículo Financiado?</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-blue">1</div><div class="tl-content"><div class="tl-ttl">Pagamento direto à financeira</div><div class="tl-txt">A Nova Proteção paga o valor diretamente à financeira, sem arcar com juros ou taxas adicionais.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">2</div><div class="tl-content"><div class="tl-ttl">Saldo devedor maior que valor FIPE?</div><div class="tl-txt">Você deve pagar a diferença à financeira. Envie comprovante à Nova Proteção para liberar o restante.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">3</div><div class="tl-content"><div class="tl-ttl">Saldo restante para você</div><div class="tl-txt">Após quitação da financeira, o saldo remanescente é pago diretamente ao associado.</div></div></div>
+</div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Veículos com isenção fiscal (PCD, Taxi):</div><div class="hbox-txt">A Nova Proteção não paga encargos tributários nem se responsabiliza pela perda do benefício fiscal. Responsabilidade exclusiva do associado.</div></div>
+</div>
+</div>
+</div>
+<!-- TAB INADIMPLÊNCIA -->
+<div class="tab-pane" id="ftab-inadimp">
+<div class="g2">
+<div>
+<div class="sec-lbl">Fluxo — Pagamento em Atraso</div>
+<div class="flow-wrap">
+<div class="flow-node start"><div class="flow-ttl">📅 Vencimento da Mensalidade</div><div class="flow-desc">Dia 05 ou Dia 15</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-split">
+<div class="flow-branch">
+<span class="flow-label fl-yes">Pago em dia</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(16,185,129,.3)"></div>
+<div class="flow-node end-ok" style="width:100%"><div class="flow-ttl" style="font-size:11.5px">✅ Cobertura ativa</div></div>
+</div>
+<div class="flow-center-arrow">◀──▶</div>
+<div class="flow-branch">
+<span class="flow-label fl-no">Não pago</span>
+<div class="flow-arrow-line" style="height:12px;background:rgba(239,68,68,.3)"></div>
+<div class="flow-node end-bad" style="width:100%"><div class="flow-ttl" style="font-size:11.5px">⚠️ Monitorar prazo</div></div>
+</div>
+</div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node" style="border-color:rgba(239,68,68,.4)"><div class="flow-ttl">⏱ Após 5 dias corridos sem pagamento</div><div class="flow-desc">⛔ COBERTURA SUSPENSA AUTOMATICAMENTE (Art. 474 CC — Cláusula Resolutiva Expressa)</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">💳 Pagar mensalidade em atraso</div><div class="flow-desc">Compareça à sede ou siga o procedimento do depto. de cobrança.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node"><div class="flow-ttl">📹 Fazer vistoria obrigatória</div><div class="flow-desc">Vídeo com data/hora, laterais, frente e traseira, portas e vidros fechados. Sem corte ou pausa.</div></div>
+<div class="flow-arrow"><div class="flow-arrow-line"></div>▼</div>
+<div class="flow-node end-ok"><div class="flow-ttl">✅ Cobertura reativa em 2 dias úteis</div><div class="flow-desc">Eventos durante a inadimplência: sem cobertura, mesmo após regularização.</div></div>
+</div>
+</div>
+<div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⏱</div><div><div class="card-ttl">Escala de Inadimplência</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Prazo em atraso</th><th>Consequência</th></tr></thead>
+<tbody>
+<tr><td>1–3 dias</td><td><span class="tag ty">Atenção</span> — Em mora, pagar urgente</td></tr>
+<tr><td>5+ dias corridos</td><td><span class="tag tr">⛔ Cobertura suspensa</span></td></tr>
+<tr><td>Pós-pagamento</td><td><span class="tag tb">2 dias úteis</span> para reativar + vistoria</td></tr>
+<tr><td>Mais de 90 dias</td><td><span class="tag tr">Nova taxa de cadastro</span></td></tr>
+</tbody>
+</table></div>
+<div class="hbox hbox-red" style="margin-top:14px"><div class="hbox-ttl">Nome no SPC/Serasa</div><div class="hbox-txt">A associação pode inscrever o nome do associado inadimplente em órgão de proteção ao crédito e realizar protesto.</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Responsabilidade do boleto:</div><div class="hbox-txt">É sua responsabilidade solicitar o boleto se não o receber. Disponível no site. A falta do boleto <strong>não isenta do pagamento</strong>.</div></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-comunicar">
+<div class="hero">
+<div class="hero-title">🚨 Comunicar um Evento / Sinistro</div>
+<div class="hero-desc">Guia passo a passo para comunicar corretamente um sinistro e garantir seu direito à cobertura.</div>
+</div>
+<div class="alert alert-r">
+<div class="alert-icon">🔴</div>
+<div><div class="alert-ttl">PRAZO MÁXIMO: 30 dias da data do sinistro</div><div class="alert-txt">Após 30 dias sem cumprir todas as etapas, o processo é arquivado e caduca. Não há extensão de prazo sem motivo de força maior/justa causa.</div></div>
+</div>
+<div class="tab-bar">
+<div class="tab-btn active" onclick="switchTab(this,'ctab-geral')">📋 Geral</div>
+<div class="tab-btn" onclick="switchTab(this,'ctab-colisao')">💥 Colisão</div>
+<div class="tab-btn" onclick="switchTab(this,'ctab-roubo')">🔓 Roubo/Furto</div>
+<div class="tab-btn" onclick="switchTab(this,'ctab-natural')">🌧 Fenômeno Natural</div>
+</div>
+<div class="tab-pane active" id="ctab-geral">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">📋</div><div><div class="card-ttl">Passo a Passo — Comunicação do Sinistro</div></div></div>
+<div class="step-row"><div class="step-n sn-red">1</div><div><div class="step-ttl">NÃO abandone o local do acidente</div><div class="step-desc">Exceto para atendimento médico urgente. Abandonar o local é excludente de cobertura.</div></div></div>
+<div class="step-row"><div class="step-n sn-red">2</div><div><div class="step-ttl">Chame a Polícia — Registre BO</div><div class="step-desc">Boletim de Ocorrência é obrigatório para TODOS os tipos de sinistro. Original ou cópia autenticada será exigida.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">3</div><div><div class="step-ttl">Comunique a Nova Proteção IMEDIATAMENTE</div><div class="step-desc">Ligue ou envie mensagem informando: tipo de evento, local, data/hora, dados do veículo. Solicite protocolo.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">4</div><div><div class="step-ttl">Preencha a Comunicação de Sinistro</div><div class="step-desc">Formulário oficial da associação descrevendo todos os fatos do evento.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">5</div><div><div class="step-ttl">Reúna a documentação (até 10 dias)</div><div class="step-desc">Documentos variam conforme tipo de sinistro. Ver seção "Documentos Necessários".</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">6</div><div><div class="step-ttl">Pague a franquia (até 10 dias)</div><div class="step-desc">Valor conforme ficha de filiação. Sem pagamento: processo não avança.</div></div></div>
+<div class="step-row"><div class="step-n sn-green">7</div><div><div class="step-ttl">Disponibilize o veículo para vistoria</div><div class="step-desc">Veículo deve estar disponível para avaliação pelos peritos designados.</div></div></div>
+<div class="step-row"><div class="step-n sn-green">8</div><div><div class="step-ttl">Coopere com a sindicância</div><div class="step-desc">Forneça todas as informações solicitadas. Compareça a entrevistas. Recusa = suspensão do processo.</div></div></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-red">🚫</div><div><div class="card-ttl">O que NÃO fazer após o sinistro</div></div></div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Não iniciar reparos sem autorização da Nova Proteção</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Não fazer acordos com terceiros sem anuência da associação</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Não mover o veículo da oficina sem autorização</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Não prestar informações falsas (exclusão + sanções legais)</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">❌ Não continuar trafegando após evento se puder causar agravamento</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-green">📞</div><div><div class="card-ttl">O que comunicar à Nova Proteção</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-txt">
+<strong>Informações obrigatórias ao comunicar:</strong><br/>
+            • Tipo de evento (colisão, roubo, furto, natural)<br/>
+            • Data, hora e local exato<br/>
+            • Placa e dados do veículo<br/>
+            • Nome e CPF do associado<br/>
+            • Número do BO (se já registrado)<br/>
+            • Descrição resumida dos fatos<br/>
+            • Condições do veículo após o evento<br/>
+            • Se há feridos ou danos a terceiros
+          </div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-pane" id="ctab-colisao">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">💥</div><div><div class="card-ttl">Comunicar Colisão — Procedimento Específico</div></div></div>
+<div class="step-row"><div class="step-n sn-red">!</div><div><div class="step-ttl">Verificar se há feridos</div><div class="step-desc">Chamar SAMU (192) ou bombeiros se necessário. Segurança das pessoas é prioridade.</div></div></div>
+<div class="step-row"><div class="step-n sn-red">2</div><div><div class="step-ttl">Sinalizar o local</div><div class="step-desc">Usar triângulo de sinalização. Não mover os veículos antes da perícia policial (exceto se obstruir trânsito e houver autorização).</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">3</div><div><div class="step-ttl">Coletar dados do outro motorista</div><div class="step-desc">Nome, CPF, CNH, placa, seguradora/proteção do outro veículo, telefone. Fotos da CNH.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">4</div><div><div class="step-ttl">Fotografar o local e os veículos</div><div class="step-desc">Fotos amplas do local, detalhes dos danos em AMBOS os veículos, posição final, placas, sinais de trânsito próximos.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">5</div><div><div class="step-ttl">Registrar o BO</div><div class="step-desc">Delegacia próxima ou BO online (se disponível). Guardar o número do protocolo.</div></div></div>
+<div class="step-row"><div class="step-n sn-green">6</div><div><div class="step-ttl">Comunicar à Nova Proteção</div><div class="step-desc">Com todos os dados coletados. Solicitar guincho pela assistência 24h se necessário.</div></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📸</div><div><div class="card-ttl">Checklist Fotográfico — Colisão</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Foto panorâmica do local do acidente</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Danos no seu veículo (todos os ângulos)</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Danos no outro veículo (se houver)</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Placa do outro veículo</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH do outro condutor</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Sinalização da via (placas, semáforos)</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Marcas de freio no asfalto (se houver)</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Condições climáticas/iluminação do local</div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Fotos do velocímetro (se possível/relevante)</div></div>
+</div>
+</div>
+</div>
+<div class="tab-pane" id="ctab-roubo">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-red">🔓</div><div><div class="card-ttl">Comunicar Roubo ou Furto</div></div></div>
+<div class="step-row"><div class="step-n sn-red">!</div><div><div class="step-ttl">Em caso de roubo: não resista</div><div class="step-desc">Priorize sua segurança. Tente memorizar características do veículo e dos assaltantes.</div></div></div>
+<div class="step-row"><div class="step-n sn-red">2</div><div><div class="step-ttl">Comunicar o roubo/furto à polícia (IMEDIATO)</div><div class="step-desc">Compareça à delegacia para registrar o BO. Informe: data, hora, local, descrição do evento, dados completos do veículo.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">3</div><div><div class="step-ttl">Comunicar à Nova Proteção (IMEDIATO)</div><div class="step-desc">Informe o número do BO, dados do veículo e rastreador. A associação aguardará 45 dias para localização.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">4</div><div><div class="step-ttl">Acionar o rastreador</div><div class="step-desc">Contate a empresa do rastreador para ativar o bloqueio e rastreamento. Guarde os relatórios gerados (últimas 100 posições).</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">5</div><div><div class="step-ttl">Reunir documentação de indenização integral</div><div class="step-desc">CNH autenticada, BO, CRV, CRLV, chaves (apenas reserva para roubo), certidão negativa DETRAN, CPF, identidade, manual do proprietário.</div></div></div>
+<div class="step-row"><div class="step-n sn-green">6</div><div><div class="step-ttl">Aguardar resultado da busca (até 45 dias)</div><div class="step-desc">Se localizado: avaliação dos danos. Se não localizado: processo de indenização integral iniciado.</div></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">⚠️</div><div><div class="card-ttl">Roubo — Atenção Especial</div></div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">Sem cobertura para roubo quando:</div><div class="hbox-txt">• Rastreador obrigatório não instalado (ou instalado mas desativado pelo associado)<br/>• Chaves deixadas na ignição (negligência)<br/>• Veículo destrancado em local ermo<br/>• Roubo cometido por familiar/dependente</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Responsabilidade do rastreador:</div><div class="hbox-txt">É <strong>responsabilidade exclusiva do associado</strong> verificar o funcionamento do equipamento. Se o rastreador foi requerido pela associação e não mantido em funcionamento, a cobertura pode ser negada.</div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Carro reserva durante o furto/roubo:</div><div class="hbox-txt">Se optou pelo benefício de carro reserva: disponível por até <strong>90 dias</strong> enquanto aguarda resolução do processo.</div></div>
+</div>
+</div>
+</div>
+<div class="tab-pane" id="ctab-natural">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">🌧</div><div><div class="card-ttl">Eventos por Fenômeno Natural — Procedimento</div></div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">✅ Cobertos:</div><div class="hbox-txt">Queda de árvore ou postes por chuvas • Raio (perda total) • Granizo • Enchentes e inundações (respeitando alertas)</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">❌ NÃO cobertos:</div><div class="hbox-txt">• Enchentes em áreas com alerta de autoridade pública (se você entrou mesmo assim)<br/>• Furacões, ciclones, erupções vulcânicas, terremotos<br/>• Danos por dolo do associado (ex: forçar passagem em área alagada)<br/>• Danos a terceiros por fenômenos naturais</div></div>
+<div class="step-row"><div class="step-n sn-blue">1</div><div><div class="step-ttl">Registrar BO / Boletim de Ocorrência</div><div class="step-desc">Mesmo para fenômenos naturais, o BO é necessário para documentar o evento.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">2</div><div><div class="step-ttl">Fotografar os danos e o contexto</div><div class="step-desc">Fotos do veículo danificado, da árvore caída, do nível da água, da área afetada, com data/hora.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">3</div><div><div class="step-ttl">Verificar alertas das autoridades</div><div class="step-desc">Guarde prints de alertas de Defesa Civil, Prefeitura, etc. que possam comprovar que não havia alerta no local.</div></div></div>
+<div class="step-row"><div class="step-n sn-green">4</div><div><div class="step-ttl">Comunicar à Nova Proteção</div><div class="step-desc">Com todos os dados e documentação fotográfica.</div></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-cyan">💡</div><div><div class="card-ttl">Dica — Enchentes</div></div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Como provar que não havia alerta?</div><div class="hbox-txt">
+          Guarde:<br/>
+          • Screenshots de apps de meteorologia com timestamp<br/>
+          • Notícias da época<br/>
+          • Declarações de testemunhas<br/>
+          • Fotos do local ANTES de entrar (se possível)<br/>
+          • Histórico de mensagens com amigos/família sobre a rota escolhida
+        </div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">Atenção — Submerso em balsa/canoagem:</div><div class="hbox-txt">Veículo submerso em rio, lago ou mar durante embarque/desembarque em canoa, lancha ou balsa: <strong>sem cobertura</strong>.</div></div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-documentos">
+<div class="hero">
+<div class="hero-title">📁 Documentos Necessários</div>
+<div class="hero-desc">Checklists interativos por tipo de sinistro. Marque os itens conforme for reunindo a documentação.</div>
+</div>
+<div class="tab-bar">
+<div class="tab-btn active" onclick="switchTab(this,'dtab-parcial')">🔧 Reparo Parcial</div>
+<div class="tab-btn" onclick="switchTab(this,'dtab-integral')">💰 Indenização Integral</div>
+<div class="tab-btn" onclick="switchTab(this,'dtab-roubo')">🔓 Roubo/Furto</div>
+<div class="tab-btn" onclick="switchTab(this,'dtab-terceiros')">👥 Danos a Terceiros</div>
+<div class="tab-btn" onclick="switchTab(this,'dtab-gnv')">⛽ GNV</div>
+</div>
+<!-- REPARO PARCIAL -->
+<div class="tab-pane active" id="dtab-parcial">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">📋</div><div><div class="card-ttl">Documentos — Danos Parciais (Reparo)</div><div class="card-sub">Clique para marcar como reunido</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRLV — Certificado de Registro e Licenciamento do Veículo (em dia)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comprovante de residência (conta de telefone ou luz — recente)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Boletim de Ocorrência (BO) — original ou cópia</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do condutor no momento do evento</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comunicação de sinistro preenchida</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Fotos dos danos no veículo</div><span class="doc-badge opt">Recom.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Laudo de perito/empresa designada pela Nova Proteção</div><span class="doc-badge opt">Se solicit.</span></div>
+<div style="margin-top:14px;padding:12px;background:rgba(255,255,255,.04);border-radius:10px;font-size:12px;color:var(--gray)">
+          ℹ️ <strong>Veículo não está no seu nome?</strong> Exigida procuração pública do proprietário com poderes para quitar, receber e vender (prazo indeterminado).
+        </div>
+</div>
+<div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-orange">🔧</div><div><div class="card-ttl">Sobre o Reparo Parcial</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Onde será feito o reparo?</div><div class="hbox-txt">Obrigatoriamente em <strong>oficina credenciada</strong>. Se quiser oficina de sua preferência, a Nova Proteção orça o serviço — você paga a diferença se for mais caro.</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Peças utilizadas:</div><div class="hbox-txt">Prioritariamente <strong>peças usadas, similares ou genuínas alternativas</strong>. Peças originais novas somente se não houver disponibilidade. Veículos 5+ anos: prioridade em recuperar as peças.</div></div>
+<div class="hbox hbox-green"><div class="hbox-ttl">Garantia:</div><div class="hbox-txt">A garantia do serviço é fornecida pela <strong>oficina responsável</strong>, conforme suas próprias regras.</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">⚠️</div><div><div class="card-ttl">O que NÃO é coberto no reparo</div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="doc-item" style="cursor:default"><div style="font-size:16px">❌</div><div class="doc-label">Avarias pré-existentes (constatadas na vistoria inicial)</div></div>
+<div class="doc-item" style="cursor:default"><div style="font-size:16px">❌</div><div class="doc-label">Avarias sem relação com o evento danoso</div></div>
+<div class="doc-item" style="cursor:default"><div style="font-size:16px">❌</div><div class="doc-label">Acessórios não originais de fábrica</div></div>
+<div class="doc-item" style="cursor:default"><div style="font-size:16px">❌</div><div class="doc-label">Notas fiscais de reparos não autorizados</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- INDENIZAÇÃO INTEGRAL -->
+<div class="tab-pane" id="dtab-integral">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-green">💰</div><div><div class="card-ttl">Documentos — Indenização Integral (Perda Total)</div><div class="card-sub">Clique para marcar como reunido</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do condutor — cópia autenticada</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do proprietário — cópia autenticada</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comprovante de residência (conta recente do associado)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">BO original ou cópia autenticada</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CPF e Identidade (RG) do associado</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Chave original + chave reserva do veículo</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Manual do proprietário (para 1º proprietário)</div><span class="doc-badge opt">Se aplicável</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRLV com quitação do DPVAT e IPVA (últimos 2 anos)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Certidão negativa do DETRAN (roubo, furto, multas, embargos)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">IPVA do ano corrente quitado (se dano após 1º jan.)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Liberação da financeira (se veículo financiado/arrendado)</div><span class="doc-badge opt">Se aplicável</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Contrato Social + CNPJ (se pessoa jurídica)</div><span class="doc-badge opt">Se PJ</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Nota fiscal de venda à associação (se PJ de indústria/comércio)</div><span class="doc-badge opt">Se PJ</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Procuração pública do proprietário (se veículo não está no nome)</div><span class="doc-badge opt">Se aplicável</span></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-teal">⚙️</div><div><div class="card-ttl">Processo de Indenização Integral</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-blue">1</div><div class="tl-content"><div class="tl-ttl">Entrega de toda a documentação</div><div class="tl-txt">Após entrega, a Nova Proteção tem 10 dias úteis para autorizar ou negar a indenização.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">2</div><div class="tl-content"><div class="tl-ttl">Aguardar avaliação</div><div class="tl-txt">Para perda total comprovada: até 45 dias úteis. Para roubo/furto: até 90 dias corridos.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">3</div><div class="tl-content"><div class="tl-ttl">Pagamento no Dia 20</div><div class="tl-txt">Todo ressarcimento integral é realizado no dia 20 do mês. Se o prazo terminar após o dia 20, agendado para o próximo dia 20.</div></div></div>
+</div>
+</div>
+<div class="alert alert-w">
+<div class="alert-icon">⚠️</div>
+<div><div class="alert-ttl">Atenção — Veículo em ação judicial</div><div class="alert-txt">Veículo objeto de ação judicial ou procedimento administrativo: <strong>benefício suspenso</strong> até decisão definitiva (sentença transitada em julgado).</div></div>
+</div>
+<div class="alert alert-i">
+<div class="alert-icon">ℹ️</div>
+<div><div class="alert-ttl">Morte do associado</div><div class="alert-txt">A cobertura será liberada apenas com escritura do inventário ou outro documento público que demonstre quem são os herdeiros.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ROUBO/FURTO -->
+<div class="tab-pane" id="dtab-roubo">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-red">🔓</div><div><div class="card-ttl">Documentos — Roubo ou Furto (Indenização)</div><div class="card-sub">Clique para marcar como reunido</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">BO original ou cópia autenticada (roubo/furto)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Chave RESERVA do veículo (chave original: não exigida em roubo)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Relatório rastreador — últimas 100 posições</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do titular</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CPF e identidade do associado</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRLV com DPVAT/IPVA quitados</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Certidão negativa DETRAN</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comprovante de residência</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Manual do proprietário (1º proprietário)</div><span class="doc-badge opt">Se aplicável</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Nota fiscal de instalação do rastreador</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Liberação financeira (se financiado)</div><span class="doc-badge opt">Se aplicável</span></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⏰</div><div><div class="card-ttl">Prazos — Roubo/Furto</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Etapa</th><th>Prazo</th></tr></thead>
+<tbody>
+<tr><td>Comunicar à Nova Proteção</td><td><span class="tag tr">Imediato</span></td></tr>
+<tr><td>Entregar documentação + franquia</td><td><span class="tag ty">Até 10 dias</span></td></tr>
+<tr><td>Aguardar busca do veículo</td><td><span class="tag tb">45 dias corridos</span></td></tr>
+<tr><td>Prazo para indenização (não localizado)</td><td><span class="tag tb">+ 45 dias corridos</span></td></tr>
+<tr><td>Pagamento da indenização</td><td><span class="tag tg">Dia 20 do mês</span></td></tr>
+<tr><td>Carro reserva (se optou)</td><td><span class="tag tg">Até 90 dias</span></td></tr>
+</tbody>
+</table></div>
+<div class="hbox hbox-blue" style="margin-top:12px"><div class="hbox-ttl">Veículo recuperado com danos:</div><div class="hbox-txt">Se o veículo for encontrado danificado após o roubo/furto, a Nova Proteção cobre os reparos (exceto acessórios), cobrado nova franquia.</div></div>
+</div>
+</div>
+</div>
+<!-- DANOS A TERCEIROS -->
+<div class="tab-pane" id="dtab-terceiros">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">👥</div><div><div class="card-ttl">Documentos — Danos a Terceiros (se optou)</div><div class="card-sub">Documentação do terceiro afetado</div></div></div>
+<div class="alert alert-i" style="margin-bottom:14px"><div class="alert-icon">ℹ️</div><div><div class="alert-ttl">Cobertura apenas se optou na filiação</div><div class="alert-txt">A cobertura de danos a terceiros deve ter sido escolhida na ficha de filiação. Se não optou, precisa solicitar sua inclusão.</div></div></div>
+<div class="sec-lbl">Reparo Parcial do Terceiro</div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRLV do veículo do terceiro</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do condutor do terceiro</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comprovante de residência do terceiro</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">BO original ou cópia autenticada</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Laudo da empresa de perícia que foi ao local</div><span class="doc-badge">Obrig.</span></div>
+<div class="div"></div>
+<div class="sec-lbl">Indenização Integral do Terceiro</div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CNH válida do condutor — autenticada</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRV original preenchido em favor da Nova Proteção (c/ firma reconhecida)</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRLV com IPVA/DPVAT dos últimos 2 anos</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">BO original ou autenticado</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CPF e RG do proprietário</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Chaves original + reserva</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Procuração pública outorgando poderes plenos (se terceiro não é o proprietário)</div><span class="doc-badge opt">Se aplicável</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Desalienação do Taxi junto à Prefeitura (se Taxi)</div><span class="doc-badge opt">Se Taxi</span></div>
+</div>
+<div>
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">⚠️</div><div><div class="card-ttl">Limites — Danos a Terceiros</div></div></div>
+<div class="hbox hbox-blue"><div class="hbox-ttl">Teto máximo de cobertura:</div><div class="hbox-txt">O limite é definido no grupo de socorro contratado na sua ficha de filiação. <strong>Exemplo: até R$ 70.000</strong> — danos acima desse valor são de sua responsabilidade exclusiva.</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">NÃO coberto para terceiros:</div><div class="hbox-txt">• Danos pessoais, corporais ou morais<br/>• Lucros cessantes e danos emergentes<br/>• Pensionamento por morte/invalidez<br/>• Passageiros do veículo do terceiro<br/>• Animais do terceiro<br/>• Objetos eletrônicos não integrantes do veículo<br/>• Guincho/reboque/hotel para o terceiro<br/>• Danos causados por kit GNV</div></div>
+<div class="hbox hbox-yellow"><div class="hbox-ttl">Acordo sem anuência da associação:</div><div class="hbox-txt">Acordos realizados com o terceiro <strong>sem autorização prévia da Nova Proteção</strong> (mesmo pela Justiça Móvel) não são cobertos.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- GNV -->
+<div class="tab-pane" id="dtab-gnv">
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⛽</div><div><div class="card-ttl">Documentos — Kit GNV</div><div class="card-sub">Apenas para quem optou pelo grupo de rateio de GNV</div></div></div>
+<div class="alert alert-i" style="margin-bottom:14px"><div class="alert-icon">ℹ️</div><div><div class="alert-ttl">Cobertura opcional e específica</div><div class="alert-txt">A cobertura de GNV é um grupo separado de rateio, optativo na filiação. Teto máximo: <strong>R$ 6.000</strong>. Acréscimo de 1% na franquia ao acionar.</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">CRV do veículo constando a alteração para GNV</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Nota fiscal do Kit GNV</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Laudo CSV da última inspeção anual</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Atestado de qualidade da instaladora</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Certificado anual do cilindro GNV</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Certificado de segurança do IMETRO</div><span class="doc-badge">Obrig.</span></div>
+<div class="div"></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">Sem cobertura GNV quando:</div><div class="hbox-txt">• Kit sem certificado IMETRO<br/>• Laudos de inspeção vencidos ou ausentes<br/>• Incêndio ou dano causado pelo próprio GNV (e não por colisão)</div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📊</div><div><div class="card-ttl">Resumo Cobertura GNV</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Evento</th><th>Cobertura</th></tr></thead>
+<tbody>
+<tr><td>Colisão que danificou o GNV</td><td><span class="tag tg">Coberto</span></td></tr>
+<tr><td>Perda total do veículo (GNV comprometido)</td><td><span class="tag tg">Coberto</span></td></tr>
+<tr><td>Furto/roubo (GNV comprometido)</td><td><span class="tag tg">Coberto</span></td></tr>
+<tr><td>Incêndio espontâneo pelo GNV</td><td><span class="tag tr">NÃO coberto</span></td></tr>
+<tr><td>GNV sem laudos em dia</td><td><span class="tag tr">NÃO coberto</span></td></tr>
+<tr><td>Teto máximo GNV</td><td><span class="tag tb">R$ 6.000</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-ressarcimento">
+<div class="hero">
+<div class="hero-title">💰 Ressarcimento — Como Receber</div>
+<div class="hero-desc">Entenda como funciona o processo de pagamento da indenização, os prazos e as formas de cálculo do valor a receber.</div>
+</div>
+<div class="g4">
+<div class="card">
+<div style="font-size:32px;margin-bottom:10px">📅</div>
+<div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent)">Todo dia 20</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Data de pagamento integral</div>
+<div style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.6">Todo ressarcimento integral é realizado no dia 20 de cada mês. Se o prazo terminar após o dia 20, o pagamento fica agendado para o próximo dia 20.</div>
+</div>
+<div class="card">
+<div style="font-size:32px;margin-bottom:10px">⏱</div>
+<div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--yellow)">45 dias úteis</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Prazo para indenização integral</div>
+<div style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.6">A partir da entrega de toda a documentação e comprovação da perda total (BO + laudo técnico).</div>
+</div>
+<div class="card">
+<div style="font-size:32px;margin-bottom:10px">🔓</div>
+<div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--orange)">90 dias</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Prazo — Roubo/Furto</div>
+<div style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.6">Prazo para indenização integral em caso de Roubo/Furto. A partir da entrega de toda a documentação e comprovação da perda total (BO + laudo técnico).</div>
+</div>
+<div class="card">
+<div style="font-size:32px;margin-bottom:10px">📊</div>
+<div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green)">Tabela FIPE</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Base de cálculo da indenização</div>
+<div style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.6">Sempre pelo <strong>ano de fabricação</strong> (não o modelo). Ex: Gol 2015/2016 → usa 2015.</div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">🧮</div><div><div class="card-ttl">Cálculo da Indenização — Deduções</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Item</th><th>Impacto no valor</th></tr></thead>
+<tbody>
+<tr><td>Valor base (Tabela FIPE/ano fabricação)</td><td><span class="tag tg">+100%</span></td></tr>
+<tr><td>Avarias pré-existentes (vistoria inicial)</td><td><span class="tag tr">− desconto proporcional</span></td></tr>
+<tr><td>IPVA, licenciamento, multas em aberto</td><td><span class="tag tr">− quitados pelo associado</span></td></tr>
+<tr><td>Franquia</td><td><span class="tag tr">− descontada</span></td></tr>
+<tr><td>Veículo de leilão (colisão/recuperado)</td><td><span class="tag ty">− 30%</span></td></tr>
+<tr><td>Veículo de leilão (busca/apreensão)</td><td><span class="tag ty">− 15%</span></td></tr>
+<tr><td>Taxi, locação, plotado, autoescola</td><td><span class="tag ty">− 20%</span></td></tr>
+<tr><td>PCD, produtor rural, MEI</td><td><span class="tag ty">− 15%</span></td></tr>
+<tr><td>Chassi remarcado (REM)</td><td><span class="tag ty">− 30%</span></td></tr>
+<tr><td>Veículo submerso/incendiado após roubo</td><td><span class="tag ty">− 30%</span></td></tr>
+<tr><td>Veículo 0km (até 90 dias da NF)</td><td><span class="tag tg">= Valor da NF</span></td></tr>
+</tbody>
+</table></div>
+</div>
+<div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-orange">🏦</div><div><div class="card-ttl">Veículo Financiado — Pagamento</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-blue">1</div><div class="tl-content"><div class="tl-ttl">Pagamento direto à financeira</div><div class="tl-txt">Nova Proteção paga o valor apurado (FIPE) diretamente à financeira, sem juros/taxas adicionais.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-orange">2</div><div class="tl-content"><div class="tl-ttl">Saldo devedor &gt; valor FIPE?</div><div class="tl-txt">Você paga a diferença à financeira + envia comprovante à Nova Proteção para desbloqueio do restante.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-green">3</div><div class="tl-content"><div class="tl-ttl">Saldo restante para você</div><div class="tl-txt">Após quitação da financeira e entrega do boleto comprobatório, o saldo é pago ao associado.</div></div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">⚠️</div><div><div class="card-ttl">Situações que suspendem o pagamento</div></div></div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">🔴 Solicitação de documentação complementar pendente</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">🔴 Inquérito policial, perícia ou sindicância em andamento</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">🔴 Informações fraudulentas ou omissões detectadas</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">🔴 Veículo em ação judicial ou administrativa</div>
+<div style="padding:9px 12px;background:rgba(239,68,68,.07);border-left:3px solid var(--red);border-radius:0 8px 8px 0;font-size:12.5px;color:#fca5a5">🔴 IPVA, multas ou alienações pendentes</div>
+</div>
+<div class="alert alert-r" style="margin-top:14px"><div class="alert-icon">❗</div><div><div class="alert-ttl">Fraude = Exclusão + Processo Judicial</div><div class="alert-txt">Associado que prestar informações fraudulentas será excluído sem direito a ressarcimento e sujeito a medidas judiciais. Exigir cobertura não condizente com o evento pode gerar multa de até <strong>5x o valor da franquia</strong>.</div></div></div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-assistencia">
+<div class="hero">
+<div class="hero-title">🔧 Assistência 24 Horas</div>
+<div class="hero-desc">Serviços de emergência disponíveis em todo o território nacional. Tenha sempre em mãos: CPF e Placa do Veículo.</div>
+</div>
+<div class="alert alert-i"><div class="alert-icon">ℹ️</div><div><div class="alert-ttl">Cancelamento em até 10 minutos</div><div class="alert-txt">Serviços cancelados após esse prazo são considerados como utilizados — você perde o uso do mês.</div></div></div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">🚛</div><div><div class="card-ttl">Serviços Disponíveis</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Serviço</th><th>Limite/mês</th><th>Raio máx.</th><th>Obs.</th></tr></thead>
+<tbody>
+<tr><td>🔋 Recarga de bateria</td><td>1x</td><td>100 km</td><td>Mão de obra; peças por sua conta</td></tr>
+<tr><td>🚛 Reboque após pane</td><td>1x</td><td>Até 1.000 km*</td><td>*Conforme grupo contratado; vídeo obrigatório p/ máx.</td></tr>
+<tr><td>🚛 Reboque após sinistro</td><td>1x</td><td>Ilimitado*</td><td>*Com acionamento da proteção; só oficina mais próxima sem acionamento</td></tr>
+<tr><td>⛽ Pane seca</td><td>1x</td><td>100 km</td><td>Custo do combustível por sua conta</td></tr>
+<tr><td>🔄 Troca de pneus</td><td>1x</td><td>100 km</td><td>Usar estepe do veículo; custo reparo/pneu novo por você</td></tr>
+<tr><td>🔑 Chaveiro</td><td>1x</td><td>100 km</td><td>Chave padrão; chave codificada → reboque</td></tr>
+<tr><td>🚕 Transporte executivo</td><td>1x</td><td>50 km</td><td>Até R$100; 4 pessoas; sem animais</td></tr>
+</tbody>
+</table></div>
+<div style="font-size:11px;color:var(--gray);margin-top:10px">* Reboque pane: 400km / 600km / 1.000km conforme grupo de socorro. Para km máximo: enviar vídeo do veículo não funcionando.</div>
+</div>
+<div>
+<div class="card" style="margin-bottom:14px">
+<div class="card-head"><div class="chip chip-green">🏨</div><div><div class="card-ttl">Serviços a +150km do Domicílio</div></div></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Serviço</th><th>Limite</th></tr></thead>
+<tbody>
+<tr><td>🚌 Transporte alternativo</td><td>1x/mês — R$200/pessoa (até 5)</td></tr>
+<tr><td>🏨 Hospedagem</td><td>1 diária — R$80/pessoa (até 5)</td></tr>
+</tbody>
+</table></div>
+<div style="font-size:11.5px;color:var(--gray);margin-top:10px">Hospedagem exclui transporte alternativo no mesmo evento. Passagem: do destino atual ao endereço cadastrado (sem multidestinos).</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-red">🚫</div><div><div class="card-ttl">Assistência NÃO disponível quando:</div></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Associado inadimplente</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Uso de álcool ou drogas não prescritas</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Condutor sem habilitação ou incapacitado</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Atos dolosos, terrorismo, guerra, sabotagem</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Panes repetitivas por falta de manutenção</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Estradas não abertas ao tráfego</div>
+<div style="padding:8px 11px;background:rgba(239,68,68,.07);border-left:2px solid var(--red);border-radius:0 8px 8px 0;font-size:12px;color:#fca5a5">❌ Veículos carregados (com carga)</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-carro_reserva">
+<div class="hero">
+<div class="hero-title">🚘 Carro Reserva</div>
+<div class="hero-desc">Benefício opcional disponível enquanto seu veículo está em processo de sinistro. Conheça as regras, modelo, caução e condições de uso.</div>
+</div>
+<div class="alert alert-i"><div class="alert-icon">ℹ️</div><div><div class="alert-ttl">Benefício opcional — verificar na ficha de filiação</div><div class="alert-txt">O carro reserva só está disponível se você <strong>optou por este benefício</strong> na sua Ficha de Filiação. Verifique se está incluído no seu plano antes de acionar.</div></div></div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-blue">🚘</div><div><div class="card-ttl">Características do Veículo</div></div></div>
+<div class="g2" style="margin:0">
+<div style="padding:14px;background:rgba(59,126,248,.08);border:1px solid rgba(59,126,248,.2);border-radius:11px;text-align:center">
+<div style="font-size:30px;margin-bottom:6px">🚗</div>
+<div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">Categoria C</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Veículo popular — categoria econômica</div>
+</div>
+<div style="padding:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:11px;text-align:center">
+<div style="font-size:30px;margin-bottom:6px">📅</div>
+<div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">Até 15 dias</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Corridos por acionamento</div>
+</div>
+<div style="padding:14px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:11px;text-align:center">
+<div style="font-size:30px;margin-bottom:6px">🛣️</div>
+<div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">100 km/dia</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Incluídos gratuitamente</div>
+</div>
+<div style="padding:14px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:11px;text-align:center">
+<div style="font-size:30px;margin-bottom:6px">⛽</div>
+<div style="font-size:14px;font-weight:700">Combustível</div>
+<div style="font-size:12px;color:var(--gray);margin-top:4px">Por conta do associado</div>
+</div>
+</div>
+<div class="hbox hbox-blue" style="margin-top:14px">
+<div class="hbox-ttl">Retirada do veículo</div>
+<div class="hbox-txt">O veículo reserva é retirado em <strong>locadora parceira</strong> indicada pela Nova Proteção. Não é permitido escolher locadora fora da rede credenciada.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">💳</div><div><div class="card-ttl">Caução (Depósito de Segurança)</div></div></div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">O que é a caução?</div>
+<div class="hbox-txt">A caução é um depósito de segurança exigido pela locadora parceira no momento da retirada do veículo reserva. Funciona como garantia para eventuais danos, multas ou km excedente que ocorram durante o período de uso.</div>
+</div>
+<div class="tbl-wrap" style="margin-top:12px"><table>
+<thead><tr><th>Situação</th><th>O que acontece com a caução?</th></tr></thead>
+<tbody>
+<tr><td>Veículo devolvido sem danos/multas</td><td><span class="tag tg">Devolvida integralmente</span></td></tr>
+<tr><td>Multas de trânsito durante o período</td><td><span class="tag ty">Descontadas da caução</span></td></tr>
+<tr><td>Km excedente (acima de 100/dia)</td><td><span class="tag ty">Cobrado do associado</span></td></tr>
+<tr><td>Danos ao veículo reserva</td><td><span class="tag tr">Responsabilidade do associado</span></td></tr>
+</tbody>
+</table></div>
+<div class="alert alert-r" style="margin-top:14px"><div class="alert-icon">⚠️</div><div><div class="alert-ttl">Danos ao veículo reserva</div><div class="alert-txt">O associado é <strong>integralmente responsável</strong> por qualquer dano causado ao veículo reserva durante o período de uso. A Nova Proteção não cobre danos ao carro reserva.</div></div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">📋</div><div><div class="card-ttl">Condições de Disponibilidade</div></div></div>
+<div class="g2" style="margin:0">
+<div>
+<div class="hbox hbox-green">
+<div class="hbox-ttl">✅ Disponível nos eventos:</div>
+<div class="hbox-txt">• Colisão (com pagamento da franquia e documentação)<br/>• Roubo ou furto do veículo (aguardando resolução)<br/>• Em caso de roubo/furto: disponível por até <strong>90 dias</strong></div>
+</div>
+<div class="hbox hbox-red">
+<div class="hbox-ttl">❌ Não disponível para:</div>
+<div class="hbox-txt">• Associado inadimplente<br/>• Motoristas de aplicativo ou táxi (plano padrão)<br/>• Eventos não cobertos pela proteção<br/>• Sem pagamento da franquia</div>
+</div>
+</div>
+<div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Motoristas de aplicativo e táxi</div>
+<div class="hbox-txt">Disponível <strong>somente no plano específico</strong> para essa categoria. Verifique na sua ficha de filiação se seu plano inclui carro reserva para uso comercial.</div>
+</div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">Restrições de uso do carro reserva</div>
+<div class="hbox-txt">• Proibido uso comercial (aplicativo, táxi, entrega)<br/>• Proibido sair do Brasil<br/>• CNH válida obrigatória<br/>• Proibido transporte de animais<br/>• Máximo 4 passageiros</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-vidros"><div class="hero"><div class="hero-title">🪟 Programa de Vidros e Periféricos</div><div class="hero-desc">Cobertura específica com filiação separada.</div></div>
+<div class="g2">
+<div class="card"><div class="card-head"><div class="chip chip-cyan">🪟</div><div><div class="card-ttl">Cobertura de Vidros</div></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Categoria</th><th>Itens</th><th>Franquia</th></tr></thead><tbody>
+<tr><td>Veículos nacionais</td><td>Para-brisa, vidros laterais e traseiros</td><td>40% do custo</td></tr>
+<tr><td>Veículos importados</td><td>Faróis, lanternas e retrovisores</td><td>40% do custo</td></tr>
+</tbody></table></div>
+<div class="hbox hbox-blue" style="margin-top:12px"><div class="hbox-ttl">Regras:</div><div class="hbox-txt">• Máximo 2 utilizações por 12 meses<br/>• Carência de 30 dias da filiação<br/>• Autorização prévia obrigatória<br/>• Vidros sem logomarca da montadora podem ser instalados</div></div>
+<div class="hbox hbox-red"><div class="hbox-ttl">NÃO coberto:</div><div class="hbox-txt">• Danos pré-existentes<br/>• Riscos, manchas, embaçamento<br/>• Teto solar<br/>• Máquina de vidro elétrica/manual<br/>• Vidros blindados<br/>• Películas/insulfilme</div></div>
+</div>
+<div class="card"><div class="card-head"><div class="chip chip-orange">📋</div><div><div class="card-ttl">Documentos para Cobertura de Vidros</div></div></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Comunicação prévia à Nova Proteção</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Autorização emitida pela Nova Proteção</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Nota fiscal do serviço</div><span class="doc-badge">Obrig.</span></div>
+<div class="doc-item" onclick="toggleDoc(this)"><div class="doc-cb"></div><div class="doc-label">Foto do dano antes do reparo</div><span class="doc-badge opt">Recom.</span></div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-terceiros">
+<div class="hero">
+<div class="hero-title">👥 Danos a Terceiros</div>
+<div class="hero-desc">Cobertura opcional para danos materiais causados a veículos ou propriedades de terceiros em acidente de trânsito. Entenda limites, regras e procedimentos.</div>
+</div>
+<div class="alert alert-i"><div class="alert-icon">ℹ️</div><div><div class="alert-ttl">Cobertura opcional — verificar na ficha de filiação</div><div class="alert-txt">A cobertura de danos a terceiros deve ter sido escolhida no momento da filiação. Caso não tenha sido incluída, solicite sua adição no administrativo: <strong>(11) 3475-0812</strong>.</div></div></div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-teal">👥</div><div><div class="card-ttl">O que cobre Danos a Terceiros?</div></div></div>
+<div class="hbox hbox-green">
+<div class="hbox-ttl">✅ O que é coberto:</div>
+<div class="hbox-txt">
+          • <strong>Danos materiais</strong> causados ao veículo do terceiro em acidente de trânsito<br/>
+          • Reparo parcial do veículo do terceiro (danos &lt;70% FIPE)<br/>
+          • Indenização integral do veículo do terceiro (danos ≥70% FIPE)<br/>
+          • Até o limite máximo definido no seu grupo de socorro (ex: <strong>R$ 70.000</strong>)
+        </div>
+</div>
+<div class="hbox hbox-red">
+<div class="hbox-ttl">❌ O que NÃO é coberto para terceiros:</div>
+<div class="hbox-txt">
+          • Danos pessoais, corporais ou morais<br/>
+          • Lucros cessantes e danos emergentes<br/>
+          • Pensionamento por morte ou invalidez<br/>
+          • Passageiros do veículo do terceiro<br/>
+          • Animais pertencentes ao terceiro<br/>
+          • Objetos eletrônicos não integrantes do veículo<br/>
+          • Guincho, reboque ou hotel para o terceiro<br/>
+          • Danos causados por kit GNV<br/>
+          • Danos causados por fenômenos naturais ao veículo do terceiro
+        </div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-orange">⚠️</div><div><div class="card-ttl">Regras Importantes</div></div></div>
+<div class="tl">
+<div class="tl-item"><div class="tl-dot tl-d-red">!</div><div class="tl-content"><div class="tl-ttl">NUNCA faça acordo sem autorização</div><div class="tl-txt">Acordos realizados com o terceiro sem anuência prévia da Nova Proteção — mesmo pela Justiça Móvel — <strong>não serão cobertos</strong>. Qualquer negociação deve passar pela associação.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-orange">2</div><div class="tl-content"><div class="tl-ttl">Limite máximo de cobertura</div><div class="tl-txt">O valor máximo é definido no grupo de socorro contratado. Danos acima desse limite são de <strong>sua responsabilidade exclusiva</strong>.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">3</div><div class="tl-content"><div class="tl-ttl">Documentação do terceiro obrigatória</div><div class="tl-txt">CRLV, CNH, comprovante de residência do terceiro + BO + laudo de perícia. Para indenização integral: CRV assinado em favor da Nova Proteção.</div></div></div>
+<div class="tl-item"><div class="tl-dot tl-d-blue">4</div><div class="tl-content"><div class="tl-ttl">Franquia incidente</div><div class="tl-txt">A franquia é paga pelo associado mesmo quando a cobertura é para o terceiro. O benefício paga os danos do terceiro, mas o custo da franquia fica com você.</div></div></div>
+</div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<div class="card-head"><div class="chip chip-cyan">📋</div><div><div class="card-ttl">Procedimento — Como acionar para Terceiros</div></div></div>
+<div class="step-row"><div class="step-n sn-red">1</div><div><div class="step-ttl">Registrar BO imediatamente</div><div class="step-desc">Boletim de Ocorrência com todos os dados dos envolvidos.</div></div></div>
+<div class="step-row"><div class="step-n sn-red">2</div><div><div class="step-ttl">Comunicar à Nova Proteção</div><div class="step-desc">Informar que há terceiro envolvido e que você possui cobertura para isso.</div></div></div>
+<div class="step-row"><div class="step-n sn-orange">3</div><div><div class="step-ttl">NÃO fazer acordo com o terceiro</div><div class="step-desc">Direcione o terceiro a entrar em contato com a Nova Proteção. Qualquer acordo paralelo anula a cobertura.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">4</div><div><div class="step-ttl">Aguardar vistoria e laudo</div><div class="step-desc">A Nova Proteção enviará perito para avaliar os danos no veículo do terceiro.</div></div></div>
+<div class="step-row"><div class="step-n sn-blue">5</div><div><div class="step-ttl">Entregar documentação do terceiro</div><div class="step-desc">Coletar e entregar toda documentação exigida (CRLV, CNH, comprovante de residência, etc.).</div></div></div>
+<div class="step-row"><div class="step-n sn-green">6</div><div><div class="step-ttl">Pagar a franquia</div><div class="step-desc">Necessário antes de qualquer reparo autorizado ao veículo do terceiro.</div></div></div>
+</div>
+<div class="card">
+<div class="card-head"><div class="chip chip-yellow">🏎</div><div><div class="card-ttl">Terceiro com Taxi — Regra Especial</div></div></div>
+<div class="hbox hbox-yellow">
+<div class="hbox-ttl">Veículo de táxi como terceiro</div>
+<div class="hbox-txt">Se o veículo do terceiro for um taxi, é necessária a <strong>desalienação junto à Prefeitura</strong> antes do pagamento da indenização integral. O processo pode demorar mais tempo neste caso.</div>
+</div>
+<div class="hbox hbox-blue">
+<div class="hbox-ttl">Veículo financiado do terceiro</div>
+<div class="hbox-txt">Se o veículo do terceiro tiver financiamento ativo, o pagamento da indenização integral será direcionado <strong>diretamente à financeira</strong>, conforme previsto no contrato de alienação fiduciária.</div>
+</div>
+<div class="hbox hbox-red">
+<div class="hbox-ttl">Acidente causado por outro condutor no seu veículo</div>
+<div class="hbox-txt">Se outro condutor utilizava seu veículo no momento do acidente, você (titular) continua sendo o responsável perante a Nova Proteção. A cobertura para terceiros permanece válida.</div>
+</div>
+</div>
+</div>
+</div><div class="contract-section" id="sec-faq">
+<div class="hero">
+<div class="hero-title">❓ Perguntas Frequentes</div>
+<div class="hero-desc">Respostas detalhadas para as dúvidas mais comuns dos associados.</div>
+</div>
+<div class="tab-bar">
+<div class="tab-btn active" onclick="switchTab(this,'faq-geral')">🏠 Geral</div>
+<div class="tab-btn" onclick="switchTab(this,'faq-pgto')">💳 Pagamento</div>
+<div class="tab-btn" onclick="switchTab(this,'faq-cobertura')">🛡️ Cobertura</div>
+<div class="tab-btn" onclick="switchTab(this,'faq-sinistro')">🚨 Sinistro</div>
+</div>
+<div class="tab-pane active" id="faq-geral">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🔍</span>O que é a Nova Proteção? É um seguro?</div><span class="acc-arrow">▼</span></div><div class="acc-body">A Nova Proteção é uma <strong>associação civil de proteção patrimonial mutualista</strong>, constituída com base nos artigos 5º da Constituição Federal, artigos 53 a 61 do Código Civil e Lei Complementar nº 213/2025. As operações de proteção patrimonial mutualista <strong>NÃO se caracterizam como operações de seguro</strong>. O mecanismo é um rateio das despesas entre os próprios associados.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>📡</span>Como verifico o cadastro da Nova Proteção na SUSEP?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Acesse <strong>www.susep.gov.br</strong> e insira o CNPJ da associação para consultar o cadastro oficial. A Nova Proteção é cadastrada junto à SUSEP — Superintendência de Seguros Privados.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🚗</span>Outro condutor pode usar meu veículo coberto?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Sim! A proteção é do veículo cadastrado, independentemente do condutor — desde que este não se enquadre em situações de exclusão (sem CNH, sob efeito de álcool, etc.). Porém, apenas o <strong>associado titular</strong> ou quem ele outorgou poderes específicos pode fazer o pedido de cobertura. As informações do processo são fornecidas exclusivamente ao associado.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>📜</span>O que é sub-rogação?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Após pagar o benefício, a Nova Proteção fica sub-rogada (Art. 346, III do Código Civil) nos seus direitos contra quem causou o dano, até o limite do valor pago. Isso significa que a associação pode acionar juridicamente o terceiro responsável para recuperar os valores pagos.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🔧</span>Posso reformar o veículo durante a vigência?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Sim, mas com restrições. <strong>Qualquer reparo de lanternagem, pintura ou mecânica</strong> deve ser informado à associação previamente. Modificações como rebaixamento, corte de molas ou alterações estruturais não autorizadas resultam em perda de cobertura para os danos relacionados.</div></div>
+</div>
+<div class="tab-pane" id="faq-pgto">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>📅</span>Quando vence minha mensalidade?</div><span class="acc-arrow">▼</span></div><div class="acc-body">O vencimento é no <strong>dia 5 ou dia 15</strong>, conforme sua data de filiação. Filiados até o dia 22: vencimento no mês seguinte. Filiados do dia 23 ao último dia: vencimento no segundo mês seguinte (dia 5 do mês posterior ao seguinte).</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>📩</span>Não recebi o boleto. Preciso pagar mesmo assim?</div><span class="acc-arrow">▼</span></div><div class="acc-body">SIM. É <strong>sua responsabilidade</strong> solicitar o envio do boleto se não o receber até a data de vencimento. Disponível no site www.NovaProteção.org.br. A falta do boleto <strong>NÃO isenta do pagamento</strong>, pois a mensalidade se refere às despesas do mês anterior, período em que você participou do rateio.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>💳</span>O que acontece se eu atrasar o pagamento?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Após <strong>5 dias corridos</strong> do vencimento sem pagamento, a cobertura é suspensa automaticamente (cláusula resolutiva expressa — Art. 474 CC). Após regularização, a cobertura retorna em <strong>2 dias úteis</strong>, mas eventos ocorridos durante a inadimplência <strong>não têm cobertura</strong> em nenhuma hipótese. Atraso superior a 90 dias exige nova taxa de cadastro.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🎥</span>Que vídeo preciso fazer ao regularizar mensalidade atrasada?</div><span class="acc-arrow">▼</span></div><div class="acc-body">O vídeo deve conter: <strong>data e hora visíveis</strong>, filmagem das 4 laterais, frente e traseira do veículo, com portas e vidros fechados. O vídeo não pode ter corte, pausa ou intercorrência — vídeos com essas características serão recusados. Sem esse vídeo, o pagamento em atraso não será aceito.</div></div>
+</div>
+<div class="tab-pane" id="faq-cobertura">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🔥</span>Meu carro pegou fogo. Tenho cobertura?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Somente em dois casos: <strong>(1)</strong> o incêndio resultou de colisão com outro veículo; ou <strong>(2)</strong> o veículo foi encontrado incendiado após roubo ou furto (com depreciação de 30%). Incêndios espontâneos, por pane elétrica, por GNV ou outros: <strong>sem cobertura</strong>.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🌊</span>Enchente danificou meu carro. Estou coberto?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Sim, desde que: não havia alerta de autoridade pública sobre a área, e você não agiu com dolo (ex: entrou na via sabendo que estava intransitável). Se havia alerta ou você forçou a passagem em área alagada: <strong>sem cobertura</strong>.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🔑</span>Preciso instalar rastreador?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Depende do seu veículo. Se exigido na ficha de filiação ou determinado pela Diretoria: <strong>sim, é obrigatório</strong>. Sem instalação, não há cobertura para roubo ou furto. Prazo: até 30 dias para apresentar o comprovante. Para indenização integral: necessário relatório com as últimas 100 posições.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>📦</span>Objetos dentro do carro são cobertos?</div><span class="acc-arrow">▼</span></div><div class="acc-body"><strong>NÃO</strong>. Não há cobertura para objetos ou qualquer bem material que se encontra dentro do veículo, mesmo que furtados junto com o carro.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🏎</span>Posso fazer reparo em qualquer oficina?</div><span class="acc-arrow">▼</span></div><div class="acc-body">O reparo deve ser feito obrigatoriamente em <strong>oficina credenciada</strong>. Se preferir oficina indicada por você, a Nova Proteção fará os orçamentos — se o valor da sua escolha for maior, você paga a diferença. Após o reparo, o veículo deve passar por <strong>novo cadastro</strong>. Reparos não autorizados: não são reembolsados.</div></div>
+</div>
+<div class="tab-pane" id="faq-sinistro">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>⏱</span>Qual o prazo para comunicar o sinistro?</div><span class="acc-arrow">▼</span></div><div class="acc-body">A comunicação deve ser <strong>imediata</strong> (ao mesmo tempo que aciona a polícia). O prazo máximo para abrir o processo e entregar toda a documentação é de <strong>10 dias</strong> após o sinistro. Para confirmar o interesse no reparo/indenização: até <strong>30 dias</strong>. Após 30 dias, o processo caduca.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>💰</span>Quanto é a franquia?</div><span class="acc-arrow">▼</span></div><div class="acc-body">O valor está expressamente na sua <strong>ficha de filiação</strong>. A franquia é paga ANTES do início do reparo ou indenização, para qualquer tipo de evento. Situações com franquia dobrada: CNH vencida ou fora da categoria; infração gravíssima; recusa ao bafômetro; reabertura de processo após 30 dias.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🔍</span>Posso acompanhar meu processo de sinistro?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Sim, pelo portal www.NovaProteção.org.br ou diretamente com o Departamento de Sinistro. Lembre-se: as informações são fornecidas <strong>exclusivamente ao associado titular</strong> (ou quem possua procuração específica).</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left"><span>🚘</span>Tenho direito a carro reserva?</div><span class="acc-arrow">▼</span></div><div class="acc-body">Somente se você <strong>optou por esse benefício</strong> na ficha de filiação. Disponível em colisão, roubo ou furto (com pagamento da franquia e entrega dos documentos). Veículo popular categoria C, 15 dias corridos com 100km/dia livres, retirado em locadora parceira. Motoristas de aplicativo/taxi: somente no plano específico.</div></div>
+</div>
+</div><div class="contract-section" id="sec-glossario">
+<div class="hero"><div class="hero-title">📖 Glossário</div><div class="hero-desc">Principais termos utilizados no contrato e regulamento da Nova Proteção.</div></div>
+<div class="g2">
+<div class="card">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">📊 Rateio</div><span class="acc-arrow">▼</span></div><div class="acc-body">Divisão proporcional das despesas ocorridas entre todos os associados do grupo mutualista. A mensalidade é variável pois depende das despesas reais do mês anterior.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">🪙 Franquia</div><span class="acc-arrow">▼</span></div><div class="acc-body">Valor pago pelo associado antes do início de qualquer reparo ou cobertura. Representa maior participação do causador da despesa no custo do grupo. Deve ser pago antecipadamente à Nova Proteção no momento do acionamento.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">📉 Depreciação</div><span class="acc-arrow">▼</span></div><div class="acc-body">Redução percentual aplicada ao valor FIPE em situações específicas (veículo de leilão, taxi, PCD, etc.). Reflete a desvalorização do bem em razão de suas características.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">🔄 Sub-rogação</div><span class="acc-arrow">▼</span></div><div class="acc-body">Transferência dos direitos do associado para a Nova Proteção após pagamento do benefício. A associação pode acionar judicialmente o responsável pelo dano para recuperar os valores pagos.</div></div>
+</div>
+<div class="card">
+<div class="acc open" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">📋 Tabela FIPE</div><span class="acc-arrow">▼</span></div><div class="acc-body">Fundação Instituto de Pesquisas Econômicas — tabela de referência para precificação de veículos usados no Brasil. Usada como base de cálculo para indenizações, sempre pelo <strong>ano de fabricação</strong> do veículo.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">📝 Sindicância</div><span class="acc-arrow">▼</span></div><div class="acc-body">Processo administrativo de investigação interna conduzido pela Nova Proteção para apurar as causas e circunstâncias do evento antes de autorizar a cobertura.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">⚖️ Cláusula Resolutiva Expressa</div><span class="acc-arrow">▼</span></div><div class="acc-body">Disposição contratual (Art. 474 do Código Civil) que opera automaticamente sem necessidade de notificação judicial ou extrajudicial. Aplicada na inadimplência: após 5 dias sem pagamento, a cobertura é suspensa de pleno direito.</div></div>
+<div class="acc" onclick="toggleAcc(this)"><div class="acc-head"><div class="acc-left">🏛️ Mutualismo</div><span class="acc-arrow">▼</span></div><div class="acc-body">Sistema de ajuda mútua entre associados, onde as despesas de uns são cobertas pela contribuição de todos. Diferente do seguro, pois não há capitalização — as mensalidades cobrem despesas já ocorridas no mês anterior.</div></div>
+</div>
+</div>
+</div></div></div>

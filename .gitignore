@@ -1,0 +1,18 @@
+# Secrets & local runtime data
+config/.env
+storage/*.sqlite*
+storage/*.json
+storage/uploads/
+__pycache__/
+*.pyc
+
+# Legacy prototype HTML
+NOVA_RESULTS_V48.html
+
+# Node & build artifacts
+frontend/node_modules/
+frontend/dist/
+_deploy/
+*.zip
+*.log
+.DS_Store
